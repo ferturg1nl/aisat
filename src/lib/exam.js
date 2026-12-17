@@ -1,6 +1,7 @@
 import { rwPool, mathPool } from "../data/index.js";
 import { difficultyRank } from "./store.js";
 
+// Small deterministic PRNG so every exam form is identical on every device.
 function mulberry32(seed) {
   let a = seed >>> 0;
   return function next() {
@@ -46,6 +47,7 @@ function splitModule(pool, firstCount, seed) {
   };
 }
 
+// Builds one full 98-question form. Module 2 has a higher and a foundation route.
 export function buildExam(form) {
   const s = Number(form?.seed || 101);
   const rw = splitModule(rwPool, 27, s);
