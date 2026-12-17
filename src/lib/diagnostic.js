@@ -27,6 +27,7 @@ function seededShuffle(list, seed) {
   return out;
 }
 
+// Pick a balanced set across all domains in the section.
 function pickBalanced(pool, total, seed) {
   const groups = [];
   const seen = new Set();
@@ -58,6 +59,7 @@ export function buildDiagnosticQuestions(seed = 1) {
   return [...rw, ...math];
 }
 
+// Approximate percentile for an estimated SAT total. Only a rough comparison.
 export function percentileFor(score) {
   const points = [
     [400, 1], [500, 5], [600, 12], [700, 21], [800, 32], [900, 44],
@@ -135,6 +137,7 @@ function practiceHref({ section, domain, count }) {
   return `/practice?${params.toString()}`;
 }
 
+// Build a week-by-week plan from the diagnostic's weakest domains.
 export function buildStudyPlan(latest, user) {
   if (!latest) return { weeks: [], tasks: [] };
 

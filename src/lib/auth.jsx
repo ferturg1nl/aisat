@@ -86,6 +86,7 @@ function initialUser() {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(initialUser);
 
+  // Seed a special dev account on first run so the developer can log in.
   useEffect(() => {
     (async () => {
       const accounts = getAccounts();
@@ -103,6 +104,7 @@ export function AuthProvider({ children }) {
         createdAt: new Date().toISOString(),
       };
       saveAccounts([...accounts, account]);
+      // Seed XP and a high diagnostic for the dev account.
       try {
         localStorage.setItem("redline.user.dev_aisat.xp.v1", JSON.stringify(12500));
         const result = {
@@ -128,6 +130,7 @@ export function AuthProvider({ children }) {
       }
       window.dispatchEvent(new Event("redline:account"));
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const signUp = useCallback(async ({ name, email, password, testDate, targetScore, currentScore, confidence, challenge, frequency, heard }) => {
