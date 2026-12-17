@@ -3,3 +3,5 @@ dist/
 data/leaderboard.json
 *.log
 .DS_Store
+src/data/generated.js
+src/data/bridge.js
