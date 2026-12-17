@@ -1,0 +1,379 @@
+/* ===== Shared leaderboard rows ===== */
+.board-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 52px minmax(140px, 1.35fr) minmax(86px, 0.9fr) 68px 86px;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.board-row:last-child {
+  border-bottom: 0;
+}
+
+.board-row-head {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.board-rank {
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.board-row.is-podium .board-rank {
+  color: var(--red);
+}
+
+.board-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.board-name strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-detail,
+.board-when {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.02em;
+}
+
+.board-score {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1;
+  text-align: right;
+}
+
+.board-row.is-live {
+  background: rgba(197, 31, 26, 0.055);
+}
+
+.board-row.is-live .board-score {
+  color: var(--red);
+}
+
+.board-when {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.board-empty {
+  padding: 32px 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.board-rows.is-compact .board-row {
+  grid-template-columns: 42px minmax(110px, 1.2fr) 80px 62px 66px;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.board-rows.is-compact .board-name strong {
+  font-size: 0.86rem;
+}
+
+.board-rows.is-compact .board-score {
+  font-size: 1.32rem;
+}
+
+.board-rows.is-compact .board-detail,
+.board-rows.is-compact .board-when {
+  font-size: 0.59rem;
+}
+
+.board-head {
+  background: var(--paper-2);
+}
+
+.board-head-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(30px, 5.5vw, 76px);
+  align-items: end;
+}
+
+.board-head-side p {
+  max-width: 480px;
+  margin-bottom: 22px;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.board-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.board-body {
+  padding: 34px 0 88px;
+}
+
+.board-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.board-tabs {
+  display: inline-flex;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.board-tab {
+  padding: 12px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.board-tab + .board-tab {
+  border-left: 1.5px solid var(--ink);
+}
+
+.board-tab:hover {
+  background: var(--paper-2);
+}
+
+.board-tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.board-tabs-small .board-tab {
+  padding: 9px 14px;
+  font-size: 0.77rem;
+}
+
+.board-summary {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr 0.85fr 130px;
+  margin-bottom: 26px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.summary-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px 24px;
+  border-left: 1px solid var(--line);
+}
+
+.summary-cell:first-child {
+  border-left: 0;
+}
+
+.summary-main {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.summary-main .mono-label {
+  opacity: 0.84;
+}
+
+.summary-cell strong {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 4vw, 4.1rem);
+  font-weight: 400;
+  line-height: 0.88;
+}
+
+.summary-cell p {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.summary-main p {
+  color: var(--paper);
+  opacity: 0.9;
+}
+
+.summary-mark {
+  align-items: center;
+  background: var(--paper-2);
+  color: var(--red);
+  padding: 14px;
+}
+
+.board-table-wrap {
+  padding: 22px 24px 16px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.board-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 2px;
+  padding-bottom: 17px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.board-table-head h2 {
+  margin-top: 5px;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.board-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.board-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+}
+
+.legend-live {
+  background: var(--red);
+}
+
+.legend-sample {
+  border: 1px solid var(--muted);
+}
+
+.board-page .board-row {
+  padding: 15px 8px;
+}
+
+.board-page .board-rank,
+.board-page .board-score {
+  font-size: 1.78rem;
+}
+
+.board-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 52px 8px;
+}
+
+.board-state p {
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.board-state-error .mono-label {
+  color: var(--red);
+}
+
+.board-state .btn {
+  margin-top: 6px;
+}
+
+.board-callout {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 26px;
+  padding: clamp(28px, 4vw, 44px);
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.board-callout > div {
+  position: relative;
+  z-index: 1;
+  max-width: 610px;
+}
+
+.board-callout .mono-label {
+  opacity: 0.84;
+}
+
+.board-callout h2 {
+  margin: 8px 0 13px;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  line-height: 0.95;
+}
+
+.board-callout h2 em {
+  color: var(--ink);
+}
+
+.board-callout p {
+  color: rgba(243, 237, 227, 0.9);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.board-callout .btn {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.board-callout > svg {
+  position: absolute;
+  right: 170px;
+  bottom: -32px;
+  color: var(--ink);
+  opacity: 0.22;
+}
