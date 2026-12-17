@@ -1,3 +1,16 @@
 /* Dashboard, diagnostic, study plan, analytics, and account pages. */
 
-/* (content too large - see local file) */
+/* ---------------------------------------------------------------
+   Dashboard
+   --------------------------------------------------------------- */
+.dash-page {
+  padding: 34px 0 76px;
+}
+
+.dash-welcome {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 24px;
+}
