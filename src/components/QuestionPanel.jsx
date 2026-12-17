@@ -1,0 +1,100 @@
+import { rwPassagesById } from "../data/index.js";
+import { letterFor } from "../lib/store.js";
+
+function Passage({ passage }) {
+  const blocks = passage.text.split(/\n\n/);
+  return (
+    <div className="passage-pane">
+      <div className="pane-label">{passage.label}</div>
+      <div className="passage-text">
+        {blocks.map((block, i) => {
+          const isLabeled = /^Text [AB]\n/.test(block);
+          if (isLabeled) {
+            const [label, ...rest] = block.split("\n");
+            return (
+              <div className="passage-block" key={i}>
+                <strong>{label}</strong>
+                <p>{rest.join(" ")}</p>
+              </div>
+            );
+          }
+          return (
+            <p className="passage-block" key={i}>
+              {block}
+            </p>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default function QuestionPanel({ q, value, onChange, disabled = false, result = null, revealed = false, hideHint = false }) {
+  const passage = q.passageId ? rwPassagesById[q.passageId] : null;
+  const hasValue = value !== null && value !== undefined && value !== "";
+
+  return (
+    <div className={`question-panel${passage ? " with-passage" : ""}`}>
+      {passage && <Passage passage={passage} />}
+      <div className="prompt-pane">
+        <div className="pane-label">Question</div>
+        <p className="prompt-text">{q.prompt}</p>
+
+        {q.type === "spr" ? (
+          <div className="spr-wrap">
+            <label htmlFor={`spr-${q.id}`}>Your answer</label>
+            <div className={`spr-field${revealed && result === "incorrect" ? " is-wrong" : ""}${revealed && result === "correct" ? " is-right" : ""}`}>
+              <input
+                id={`spr-${q.id}`}
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                placeholder="Type a number"
+                value={value ?? ""}
+                disabled={disabled}
+                onChange={(e) => onChange(e.target.value)}
+              />
+            </div>
+            <p className="spr-hint">Enter a number. Fractions and decimals are accepted. Do not include units.</p>
+          </div>
+        ) : (
+          <div className="options" role="radiogroup" aria-label="Answer choices">
+            {q.options.map((opt, i) => {
+              const selected = value !== null && value !== undefined && value !== "" && Number(value) === i;
+              const isAnswer = revealed && i === q.answer;
+              const isWrongPick = revealed && selected && i !== q.answer;
+              const dimmed = revealed && !isAnswer && !isWrongPick;
+              const cls = [
+                "option",
+                selected ? "is-selected" : "",
+                isAnswer ? "is-correct" : "",
+                isWrongPick ? "is-wrong" : "",
+                dimmed ? "is-dimmed" : "",
+              ]
+                .filter(Boolean)
+                .join(" ");
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  className={cls}
+                  disabled={disabled}
+                  onClick={() => onChange(i)}
+                >
+                  <span className="option-letter">{letterFor(i)}</span>
+                  <span className="option-text">{opt}</span>
+                  {isAnswer && <span className="option-mark">✓</span>}
+                  {isWrongPick && <span className="option-mark">×</span>}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {!hasValue && q.type === "mcq" && !revealed && !hideHint ? <p className="select-hint">Choose one answer, then check it.</p> : null}
+      </div>
+    </div>
+  );
+}
