@@ -108,7 +108,6 @@ function genSlope(count) {
     const den = x2 - x1;
     function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
     const g = gcd(num, den);
-    const correct = `${num / g}/${den / g}`.replace(/\/1$/, "").replace(/^1\//, "1/");
     let disp = (num / g) + "/" + (den / g);
     if (den / g === 1) disp = String(num / g);
     if (num / g === 0) disp = "0";
@@ -440,6 +439,39 @@ function genSynth(count) {
 }
 
 const TARGET_TOTAL_NEW = 2400;
+// math heavy
+genLinearSolve(300);
+genLinearEval(200);
+genSlope(150);
+genSystem(150);
+genQuadraticRoots(200);
+genVertex(120);
+genExponent(120);
+genPercent(120);
+genRatio(120);
+genMean(120);
+genPythagorean(150);
+genCircle(120);
+genTriangleArea(120);
+genRectArea(120);
+genCylinder(100);
+genProbability(120);
+genSprLinear(200);
+
+// rw
+genWordsInContext(80);
+genTransitions(80);
+genBoundaries(80);
+genFSS(80);
+genSynth(40);
+
+// top up math if needed
+while (questions.length < TARGET_TOTAL_NEW) {
+  genLinearSolve(50);
+  genQuadraticRoots(50);
+  genPercent(50);
+  if (questions.length >= TARGET_TOTAL_NEW) break;
+}
 
 const final = questions;
 
