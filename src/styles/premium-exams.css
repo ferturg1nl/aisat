@@ -1,0 +1,392 @@
+/* Exam room landing */
+.exams-head {
+  overflow: hidden;
+  background: var(--porcelain);
+}
+
+.exams-head-grid {
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(34px, 5.5vw, 80px);
+  align-items: center;
+}
+
+.exams-head h1 {
+  margin-bottom: 22px;
+}
+
+.exams-lede {
+  max-width: 540px;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.72;
+}
+
+.exams-head-actions {
+  gap: 10px;
+}
+
+.exams-poster {
+  padding: 26px 28px;
+  border: 1px solid rgba(248, 245, 239, 0.14);
+  border-radius: 24px;
+  background: linear-gradient(155deg, #5e1620 0%, #7d1f2a 62%, #8f2b36 100%);
+  color: var(--porcelain);
+  box-shadow: var(--shadow-lg);
+  transform: none;
+}
+
+.exams-poster-top {
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(248, 245, 239, 0.16);
+  color: rgba(248, 245, 239, 0.6);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+}
+
+.exams-poster > strong {
+  margin: 26px 0 20px;
+  font-family: var(--display);
+  font-size: clamp(4rem, 6vw, 5.6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  color: var(--porcelain);
+}
+
+.exams-poster > strong span {
+  color: #e7b7ae;
+}
+
+.exams-poster-bottom {
+  padding-top: 15px;
+  border-top: 1px solid rgba(248, 245, 239, 0.16);
+}
+
+.exams-poster-bottom div {
+  gap: 3px;
+}
+
+.exams-poster-bottom div + div {
+  padding-left: 12px;
+  border-left: 1px solid rgba(248, 245, 239, 0.16);
+}
+
+.exams-poster-bottom b {
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+
+.exams-poster-bottom small {
+  color: rgba(248, 245, 239, 0.55);
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  opacity: 1;
+}
+
+.exams-poster > svg {
+  top: 32px;
+  right: -14px;
+  color: rgba(248, 245, 239, 0.14);
+  opacity: 1;
+}
+
+.exam-forms-section {
+  padding: clamp(58px, 7vw, 96px) 0 clamp(48px, 5.5vw, 72px);
+}
+
+.exam-form-list {
+  gap: 14px;
+}
+
+.exam-form-card {
+  grid-template-columns: 110px minmax(0, 1.3fr) minmax(270px, 0.9fr) auto;
+  gap: 24px;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--ivory);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+
+.exam-form-card:hover {
+  border-color: var(--line-2);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.exam-form-index {
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: 4.8rem;
+  font-weight: 500;
+  line-height: 0.8;
+}
+
+.exam-form-meta {
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.exam-form-meta .mono-label {
+  color: var(--wine);
+}
+
+.exam-form-main h3 {
+  margin-bottom: 6px;
+  font-size: 2.15rem;
+  font-weight: 500;
+}
+
+.exam-form-main p {
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.62;
+}
+
+.exam-form-specs {
+  border-left: 1px solid var(--line);
+}
+
+.exam-form-specs li {
+  gap: 4px;
+  padding: 4px 12px 4px 16px;
+}
+
+.exam-form-specs strong {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.exam-form-specs span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+}
+
+.exam-forms-note {
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.exam-forms-note svg {
+  color: var(--wine);
+}
+
+.exam-anatomy {
+  padding: clamp(62px, 7.5vw, 102px) 0;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(125, 31, 42, 0.32), transparent 42%),
+    var(--wine-ink);
+  color: var(--porcelain);
+}
+
+.exam-anatomy-grid {
+  gap: clamp(34px, 5.5vw, 72px);
+}
+
+.exam-anatomy h2 {
+  margin-bottom: 20px;
+  color: var(--porcelain);
+  font-size: clamp(2.7rem, 4.5vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.exam-anatomy h2 em {
+  color: #e7b7ae;
+}
+
+.exam-anatomy-lede {
+  max-width: 480px;
+  margin-bottom: 26px;
+  color: rgba(248, 245, 239, 0.62);
+  font-size: 0.94rem;
+  line-height: 1.72;
+}
+
+.exam-rules-list > div {
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid rgba(248, 245, 239, 0.12);
+}
+
+.exam-rules-list .rule-num {
+  border-color: rgba(248, 245, 239, 0.28);
+  color: #e7b7ae;
+}
+
+.exam-rules-list p {
+  max-width: 500px;
+  color: rgba(248, 245, 239, 0.68);
+  font-size: 0.88rem;
+  line-height: 1.68;
+}
+
+.exam-rules-list strong {
+  color: var(--porcelain);
+  font-weight: 500;
+}
+
+.exam-structure-card {
+  padding: 26px 28px;
+  border: 1px solid rgba(248, 245, 239, 0.14);
+  border-radius: 20px;
+  background: rgba(248, 245, 239, 0.045);
+  color: var(--porcelain);
+  box-shadow: none;
+}
+
+.structure-head {
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(248, 245, 239, 0.14);
+}
+
+.structure-head .mono-label {
+  color: rgba(248, 245, 239, 0.55);
+}
+
+.structure-head svg {
+  color: #e7b7ae;
+}
+
+.structure-row {
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(248, 245, 239, 0.1);
+  color: var(--porcelain);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.structure-row span:not(:first-child) {
+  color: rgba(248, 245, 239, 0.7);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+}
+
+.structure-row-head {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(248, 245, 239, 0.14);
+  color: rgba(248, 245, 239, 0.45);
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.structure-row-head span:not(:first-child) {
+  font-size: 0.52rem;
+}
+
+.structure-row.is-break {
+  color: rgba(248, 245, 239, 0.48);
+  font-weight: 400;
+}
+
+.structure-row.is-break svg {
+  color: #e7b7ae;
+}
+
+.structure-row-total {
+  border-bottom: 0;
+  color: var(--porcelain);
+  font-weight: 600;
+}
+
+.structure-foot {
+  margin-top: 12px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(248, 245, 239, 0.14);
+  color: rgba(248, 245, 239, 0.5);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+}
+
+.structure-foot strong {
+  color: #e7b7ae;
+  font-weight: 500;
+}
+
+.exam-prep {
+  padding: clamp(58px, 7vw, 92px) 0 clamp(54px, 6vw, 76px);
+  background: var(--porcelain);
+}
+
+.exam-prep-grid {
+  gap: clamp(30px, 5vw, 64px);
+}
+
+.exam-prep-copy h2 {
+  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.exam-prep-steps {
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--wine);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+}
+
+.exam-prep-steps h3 {
+  margin-bottom: 8px;
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.exam-prep-steps p {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.68;
+}
+
+.exam-official-note {
+  margin-top: 42px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.exam-official-note p {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.68;
+}
+
+.exam-official-note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.exam-official-note a {
+  color: var(--wine);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--rose-2);
+  text-underline-offset: 3px;
+}
