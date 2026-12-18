@@ -17,8 +17,6 @@
 @import "./styles/premium-board.css";
 @import "./styles/premium-responsive.css";
 @import "./styles/app-shell.css";
-@import "./styles/pd1.css";
-@import "./styles/pd2.css";
-@import "./styles/pd3.css";
-@import "./styles/pd4.css";
+@import "./styles/premium-dashboard.css";
 @import "./styles/themes.css";
+@import "./styles/mega-bold.css";

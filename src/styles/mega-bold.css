@@ -1,0 +1,19 @@
+/* Mega bold text + themed gradient on the right (main) side. */
+:root {
+  --maxw: 1380px;
+}
+
+body {
+  font-weight: 700;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 900;
+}
+
+.app-main {
+  background:
+    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--wine) 18%, transparent) 0%, transparent 58%),
+    radial-gradient(100% 80% at 0% 100%, color-mix(in srgb, var(--wine-deep) 12%, transparent) 0%, transparent 52%),
+    linear-gradient(180deg, color-mix(in srgb, var(--porcelain) 92%, var(--wine) 8%) 0%, var(--porcelain) 100%);
+}
