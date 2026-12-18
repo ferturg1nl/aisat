@@ -38,6 +38,11 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
       {passage && <Passage passage={passage} />}
       <div className="prompt-pane">
         <div className="pane-label">Question</div>
+        {q.image ? (
+          <div className="prompt-image-wrap">
+            <img className="prompt-image" src={`${import.meta.env.BASE_URL}${q.image}`} alt="Question diagram" />
+          </div>
+        ) : null}
         <p className="prompt-text">{q.prompt}</p>
 
         {q.type === "spr" ? (
