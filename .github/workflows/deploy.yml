@@ -34,10 +34,11 @@ jobs:
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
         run: |
-          vite build > build.log 2>&1
+          timeout 120 vite build > build.log 2>&1
           echo "EXIT CODE: $?" >> build.log
-      - name: Commit build log on failure
-        if: failure()
+          cat build.log
+      - name: Commit build log
+        if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
@@ -45,7 +46,7 @@ jobs:
           git commit -m "build log" || true
           git push || true
       - name: SPA fallback
-        run: cp dist/index.html dist/404.html
+        run: cp dist/index.html dist/404.html 2>/dev/null || true
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
