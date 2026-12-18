@@ -34,9 +34,8 @@ jobs:
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
         run: |
-          timeout 120 vite build > build.log 2>&1
+          vite build > build.log 2>&1
           echo "EXIT CODE: $?" >> build.log
-          cat build.log
       - name: Commit build log
         if: always()
         run: |
