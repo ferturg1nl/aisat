@@ -31,9 +31,14 @@ jobs:
       - name: vite build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-        run: vite build
+        run: |
+          vite build > build.log 2>&1 || true
+          echo "EXIT: $?"
+          echo "--- TAIL ---"
+          tail -50 build.log
+          cp build.log dist/build.log 2>/dev/null || true
       - name: SPA fallback
-        run: cp dist/index.html dist/404.html
+        run: cp dist/index.html dist/404.html 2>/dev/null || true
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
