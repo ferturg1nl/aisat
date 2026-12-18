@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -23,7 +23,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 20
       - name: Install dependencies
         run: npm install
       - name: gen-questions
@@ -34,11 +34,18 @@ jobs:
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
         run: |
-          vite build > build.log 2>&1 || true
-          echo "EXIT: $?"
-          tail -30 build.log
+          vite build > build.log 2>&1
+          echo "EXIT CODE: $?" >> build.log
+      - name: Commit build log on failure
+        if: failure()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add build.log
+          git commit -m "build log" || true
+          git push || true
       - name: SPA fallback
-        run: cp dist/index.html dist/404.html 2>/dev/null || true
+        run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
