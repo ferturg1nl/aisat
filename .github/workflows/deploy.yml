@@ -29,7 +29,14 @@ jobs:
       - name: Build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-        run: npm run build
+        run: |
+          echo "START BUILD"
+          node scripts/gen-questions.mjs
+          echo "GEN QUESTIONS DONE"
+          node scripts/gen-bridge.mjs
+          echo "GEN BRIDGE DONE"
+          vite build
+          echo "VITE DONE"
       - name: SPA fallback
         run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
