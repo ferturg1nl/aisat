@@ -24,14 +24,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Build
-        run: echo "hello world" && node --version && npm --version
+      - name: gen-questions
+        run: node scripts/gen-questions.mjs
+      - name: gen-bridge
+        run: node scripts/gen-bridge.mjs
+      - name: vite build
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: vite build
       - name: SPA fallback
-        run: echo "skip"
+        run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
 
   deploy:
     needs: build
