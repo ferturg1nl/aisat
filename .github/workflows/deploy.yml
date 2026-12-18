@@ -29,7 +29,7 @@ jobs:
       - name: Build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-        run: node scripts/gen-questions.mjs && node scripts/gen-bridge.mjs && vite build --minify false
+        run: npm run build
       - name: SPA fallback
         run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
