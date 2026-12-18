@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -26,26 +26,12 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: gen-questions
-        run: node scripts/gen-questions.mjs
-      - name: gen-bridge
-        run: node scripts/gen-bridge.mjs
-      - name: vite build
+      - name: Build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-        run: |
-          vite build > build.log 2>&1
-          echo "EXIT CODE: $?" >> build.log
-      - name: Commit build log
-        if: always()
-        run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add build.log
-          git commit -m "build log" || true
-          git push || true
+        run: node scripts/gen-questions.mjs && node scripts/gen-bridge.mjs && vite build --minify false
       - name: SPA fallback
-        run: cp dist/index.html dist/404.html 2>/dev/null || true
+        run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
