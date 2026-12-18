@@ -18,7 +18,7 @@
   --rose-2: #e6d3cc;
   --porcelain: #f8f5ef;
   --ivory: #fffdf9;
-  --display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "Bodoni Moda", "Bodoni Moda", Georgia, "Times New Roman", serif;
   --sans: "DM Sans Variable", "DM Sans", system-ui, -apple-system, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --shadow-sm: 0 2px 10px rgba(35, 14, 16, 0.04);
@@ -30,7 +30,7 @@ body {
   background: var(--porcelain);
   color: var(--ink);
   font-family: var(--sans);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 h1,
@@ -136,6 +136,7 @@ h2 em {
   line-height: 1.72;
 }
 
+/* Buttons */
 .btn {
   gap: 9px;
   padding: 14px 24px;
@@ -291,6 +292,7 @@ h2 em {
   color: var(--wine);
 }
 
+/* Tags and pills */
 .tag {
   padding: 4px 8px;
   border: 1px solid var(--line);
@@ -367,6 +369,7 @@ h2 em {
   color: var(--muted);
 }
 
+/* Logo */
 .logo {
   gap: 11px;
   color: var(--ink);
@@ -426,6 +429,7 @@ h2 em {
   opacity: 1;
 }
 
+/* Header */
 .site-header {
   background: var(--porcelain);
 }
@@ -488,6 +492,7 @@ h2 em {
   border-radius: 50%;
 }
 
+/* Footer */
 .site-footer {
   padding-top: 76px;
   border-top: 0;
@@ -559,6 +564,7 @@ h2 em {
   color: rgba(248, 245, 239, 0.7);
 }
 
+/* Page heads */
 .page-head {
   padding: clamp(46px, 5.5vw, 80px) 0 clamp(34px, 4.2vw, 54px);
   border-bottom: 1px solid var(--line);
@@ -572,6 +578,7 @@ h2 em {
   line-height: 0.98;
 }
 
+/* Not found */
 .not-found {
   min-height: 62vh;
   background: var(--porcelain);
@@ -591,6 +598,7 @@ h2 em {
   line-height: 1.7;
 }
 
+/* Modals and calculator */
 .modal-backdrop {
   background: rgba(26, 15, 17, 0.56);
   backdrop-filter: blur(6px);
@@ -696,6 +704,8 @@ h2 em {
   font-weight: 500;
 }
 
+
+/* Onboarding */
 .onboarding-page { min-height: 60vh; background: var(--porcelain); }
 .onb-wrap { max-width: 640px; padding: 60px 0 80px; }
 .onb-wrap h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 12px 0 24px; }
@@ -715,6 +725,7 @@ h2 em {
 .onb-summary span { display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
 .onb-summary strong { font-size: 1.05rem; }
 
+/* Desmos modal */
 .desmos-modal { max-width: 920px; width: 92vw; }
 .desmos-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .desmos-container { width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
