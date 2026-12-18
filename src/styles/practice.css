@@ -117,6 +117,7 @@
   transition: width 0.25s ease;
 }
 
+/* Shared question panel */
 .question-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -197,6 +198,20 @@
   font-weight: 500;
   line-height: 1.6;
   white-space: pre-wrap;
+}
+
+.prompt-image-wrap {
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.prompt-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .options {
@@ -361,6 +376,7 @@
   line-height: 1.5;
 }
 
+/* Feedback and actions */
 .feedback {
   margin-bottom: 22px;
   padding: 21px 25px 23px;
@@ -477,6 +493,7 @@
   color: var(--muted);
 }
 
+/* Results */
 .results-wrap {
   max-width: 1080px;
   padding: 44px 0 88px;

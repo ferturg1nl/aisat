@@ -9,7 +9,7 @@
   --white: #fbf7f1;
   --muted: rgba(28, 13, 11, 0.66);
   --line: rgba(28, 13, 11, 0.2);
-  --display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "Bodoni Moda", "Bodoni Moda", Georgia, "Times New Roman", serif;
   --sans: "DM Sans Variable", "DM Sans", system-ui, -apple-system, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --maxw: 1240px;
@@ -32,11 +32,14 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background:
+    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--rose-2) 35%, transparent) 0%, transparent 55%),
+    radial-gradient(100% 80% at 0% 100%, color-mix(in srgb, var(--wine) 8%, transparent) 0%, transparent 50%),
+    var(--paper);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -181,6 +184,7 @@ p {
   line-height: 1.62;
 }
 
+/* Buttons and links */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -431,6 +435,7 @@ p {
   color: var(--ink);
 }
 
+/* Logo */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -494,6 +499,7 @@ p {
   opacity: 0.7;
 }
 
+/* Header */
 .site-header {
   position: sticky;
   top: 0;
@@ -606,6 +612,7 @@ p {
   display: none;
 }
 
+/* Ticker */
 .ticker {
   overflow: hidden;
   padding: 12px 0;
@@ -647,6 +654,7 @@ p {
   }
 }
 
+/* Footer */
 .site-footer {
   overflow: hidden;
   padding-top: 66px;
@@ -745,6 +753,7 @@ p {
   white-space: nowrap;
 }
 
+/* Page heads */
 .page-head {
   padding: clamp(42px, 5.5vw, 76px) 0 clamp(36px, 4.5vw, 58px);
   border-bottom: 1.5px solid var(--ink);
@@ -756,6 +765,7 @@ p {
   line-height: 0.9;
 }
 
+/* Not found */
 .not-found {
   display: flex;
   align-items: center;
@@ -794,6 +804,7 @@ p {
   margin-top: 26px;
 }
 
+/* Modals and calculator */
 .modal-backdrop {
   position: fixed;
   inset: 0;
