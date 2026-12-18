@@ -23,7 +23,9 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
+      - name: Install dependencies
+        run: npm install
       - name: gen-questions
         run: node scripts/gen-questions.mjs
       - name: gen-bridge
@@ -34,9 +36,7 @@ jobs:
         run: |
           vite build > build.log 2>&1 || true
           echo "EXIT: $?"
-          echo "--- TAIL ---"
-          tail -50 build.log
-          cp build.log dist/build.log 2>/dev/null || true
+          tail -30 build.log
       - name: SPA fallback
         run: cp dist/index.html dist/404.html 2>/dev/null || true
       - name: Upload Pages artifact
