@@ -27,14 +27,10 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Generate questions
-        run: node scripts/gen-questions.mjs
-      - name: Generate bridge
-        run: node scripts/gen-bridge.mjs
       - name: Build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-        run: npx vite build
+        run: npm run build
       - name: SPA fallback
         run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
