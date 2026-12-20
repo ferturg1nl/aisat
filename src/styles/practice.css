@@ -313,6 +313,26 @@
   opacity: 0.48;
 }
 
+.option.is-eliminated {
+  opacity: 0.42;
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+}
+
+.option.is-eliminated .option-text {
+  color: var(--muted);
+}
+
+.option.is-eliminated .option-letter {
+  opacity: 0.5;
+}
+
+.option-eliminate-mark {
+  color: var(--red);
+  font-weight: 700;
+}
+
 .option:disabled {
   cursor: default;
 }
