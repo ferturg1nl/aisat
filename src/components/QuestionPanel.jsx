@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { rwPassagesById } from "../data/index.js";
 import { letterFor } from "../lib/store.js";
 
@@ -32,6 +33,25 @@ function Passage({ passage }) {
 export default function QuestionPanel({ q, value, onChange, disabled = false, result = null, revealed = false, hideHint = false }) {
   const passage = q.passageId ? rwPassagesById[q.passageId] : null;
   const hasValue = value !== null && value !== undefined && value !== "";
+  const [eliminated, setEliminated] = useState(new Set());
+
+  const qid = q?.id;
+  const [lastId, setLastId] = useState(qid);
+  if (qid !== lastId) {
+    setEliminated(new Set());
+    setLastId(qid);
+  }
+
+  function toggleEliminate(i, e) {
+    e.preventDefault();
+    if (revealed || disabled) return;
+    setEliminated((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
+  }
 
   return (
     <div className={`question-panel${passage ? " with-passage" : ""}`}>
@@ -69,12 +89,14 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
               const isAnswer = revealed && i === q.answer;
               const isWrongPick = revealed && selected && i !== q.answer;
               const dimmed = revealed && !isAnswer && !isWrongPick;
+              const isEliminated = eliminated.has(i) && !revealed;
               const cls = [
                 "option",
                 selected ? "is-selected" : "",
                 isAnswer ? "is-correct" : "",
                 isWrongPick ? "is-wrong" : "",
                 dimmed ? "is-dimmed" : "",
+                isEliminated ? "is-eliminated" : "",
               ]
                 .filter(Boolean)
                 .join(" ");
@@ -86,19 +108,25 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
                   aria-checked={selected}
                   className={cls}
                   disabled={disabled}
-                  onClick={() => onChange(i)}
+                  onClick={() => {
+                    if (isEliminated) return;
+                    onChange(i);
+                  }}
+                  onContextMenu={(e) => toggleEliminate(i, e)}
+                  title="Right-click to eliminate"
                 >
                   <span className="option-letter">{letterFor(i)}</span>
                   <span className="option-text">{opt}</span>
                   {isAnswer && <span className="option-mark">✓</span>}
                   {isWrongPick && <span className="option-mark">×</span>}
+                  {isEliminated && <span className="option-mark option-eliminate-mark">/</span>}
                 </button>
               );
             })}
           </div>
         )}
 
-        {!hasValue && q.type === "mcq" && !revealed && !hideHint ? <p className="select-hint">Choose one answer, then check it.</p> : null}
+        {!hasValue && q.type === "mcq" && !revealed && !hideHint ? <p className="select-hint">Choose one answer, then check it. Right-click a choice to cross it out.</p> : null}
       </div>
     </div>
   );
