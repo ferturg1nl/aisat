@@ -23,12 +23,13 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 18
       - name: Install dependencies
         run: npm install
       - name: Build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npm run build
       - name: SPA fallback
         run: cp dist/index.html dist/404.html
