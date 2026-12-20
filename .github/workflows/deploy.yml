@@ -17,6 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,12 +25,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+      - name: Generate questions
+        run: node scripts/gen-questions.mjs
+      - name: Generate bridge
+        run: node scripts/gen-bridge.mjs
       - name: Build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-        run: npm run build
+        run: npx vite build
       - name: SPA fallback
         run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
