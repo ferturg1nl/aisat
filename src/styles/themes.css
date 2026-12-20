@@ -208,24 +208,24 @@ html[data-theme="emerald"] body {
 }
 
 html[data-theme="indigo"] {
-  --red: #4338ca;
-  --red-dark: #3730a3;
-  --red-light: #a5b4fc;
-  --ink: #14122a;
-  --paper: #f5f5ff;
-  --paper-2: #ebebff;
-  --paper-3: #ddd6fe;
-  --white: #fbfbff;
-  --muted: #6b6b8a;
-  --line: rgba(0,0,0,0.08);
-  --line-2: rgba(0,0,0,0.18);
-  --wine: #4338ca;
-  --wine-deep: #3730a3;
-  --wine-ink: #0d0b1f;
-  --rose: #ebebff;
-  --rose-2: #ddd6fe;
-  --porcelain: #f5f5ff;
-  --ivory: #fbfbff;
+  --red: #6d28d9;
+  --red-dark: #5b21b6;
+  --red-light: #c4b5fd;
+  --ink: #131316;
+  --paper: #faf9f7;
+  --paper-2: #f4f1ec;
+  --paper-3: #e8e3dc;
+  --white: #ffffff;
+  --muted: #6b6560;
+  --line: rgba(19,19,22,0.08);
+  --line-2: rgba(19,19,22,0.18);
+  --wine: #6d28d9;
+  --wine-deep: #5b21b6;
+  --wine-ink: #0e0e12;
+  --rose: #f4f1ec;
+  --rose-2: #e8e3dc;
+  --porcelain: #faf9f7;
+  --ivory: #ffffff;
 }
 html[data-theme="indigo"] body {
   background: var(--porcelain);
