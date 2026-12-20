@@ -438,32 +438,33 @@ function genSynth(count) {
   }
 }
 
-const TARGET_TOTAL_NEW = 2400;
+const TARGET_TOTAL_NEW = 300;
+
 // math heavy
-genLinearSolve(300);
-genLinearEval(200);
-genSlope(150);
-genSystem(150);
-genQuadraticRoots(200);
-genVertex(120);
-genExponent(120);
-genPercent(120);
-genRatio(120);
-genMean(120);
-genPythagorean(150);
-genCircle(120);
-genTriangleArea(120);
-genRectArea(120);
-genCylinder(100);
-genProbability(120);
-genSprLinear(200);
+genLinearSolve(60);
+genLinearEval(40);
+genSlope(30);
+genSystem(30);
+genQuadraticRoots(40);
+genVertex(25);
+genExponent(25);
+genPercent(25);
+genRatio(25);
+genMean(25);
+genPythagorean(30);
+genCircle(25);
+genTriangleArea(25);
+genRectArea(25);
+genCylinder(20);
+genProbability(25);
+genSprLinear(40);
 
 // rw
-genWordsInContext(80);
-genTransitions(80);
-genBoundaries(80);
-genFSS(80);
-genSynth(40);
+genWordsInContext(20);
+genTransitions(20);
+genBoundaries(20);
+genFSS(20);
+genSynth(10);
 
 // top up math if needed
 while (questions.length < TARGET_TOTAL_NEW) {
@@ -473,8 +474,10 @@ while (questions.length < TARGET_TOTAL_NEW) {
   if (questions.length >= TARGET_TOTAL_NEW) break;
 }
 
+// Trim to target
 const final = questions;
 
+// Write file
 const body = `// Auto-generated original questions. Not College Board content.\n\nexport const generatedQuestions = ${JSON.stringify(final, null, 2)};\n`;
 fs.writeFileSync(OUT, body);
 console.log("Generated", final.length, "questions (math", final.filter(q => q.section === "math").length, "rw", final.filter(q => q.section === "rw").length, ")");
