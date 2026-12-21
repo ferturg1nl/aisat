@@ -3,7 +3,7 @@ import { Close } from "./Icons.jsx";
 
 const DESMOS_SRC = "https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6";
 
-export function DesmosCalculator({ onClose }) {
+export function DesmosCalculator({ onClose, inline = false }) {
   const containerRef = useRef(null);
   const calcRef = useRef(null);
 
@@ -44,18 +44,32 @@ export function DesmosCalculator({ onClose }) {
     };
   }, []);
 
+  const body = (
+    <>
+      <div className="desmos-head">
+        <div>
+          <span className="mono-label">GRAPHING TOOL</span>
+          <h2 id="desmos-title">Desmos calculator</h2>
+        </div>
+        <button type="button" className="modal-close modal-close-inline" aria-label="Close Desmos" onClick={onClose}><Close /></button>
+      </div>
+      <div className="desmos-container" ref={containerRef} />
+      <p className="desmos-note">Graph functions, solve equations, and check your work. Runs in your browser.</p>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <div className="desmos-panel" role="region" aria-label="Desmos calculator">
+        {body}
+      </div>
+    );
+  }
+
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="modal desmos-modal" role="dialog" aria-modal="true" aria-labelledby="desmos-title">
-        <div className="desmos-head">
-          <div>
-            <span className="mono-label">GRAPHING TOOL</span>
-            <h2 id="desmos-title">Desmos calculator</h2>
-          </div>
-          <button type="button" className="modal-close modal-close-inline" aria-label="Close Desmos" onClick={onClose}><Close /></button>
-        </div>
-        <div className="desmos-container" ref={containerRef} />
-        <p className="desmos-note">Graph functions, solve equations, and check your work. Runs in your browser.</p>
+        {body}
       </div>
     </div>
   );
