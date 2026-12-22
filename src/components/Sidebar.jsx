@@ -31,6 +31,9 @@ const NAV_EXPLORE = [
   { to: "/diagnostic", label: "Diagnostic Test", icon: Target },
   { to: "/question-bank", label: "Question Bank", icon: BookOpen },
   { to: "/practice?mode=quick&count=10", label: "Learn and practice", icon: Pencil, practice: true },
+  { to: "/mistakes", label: "Mistake Review", icon: BookOpen },
+  { to: "/patterns", label: "Pattern Master", icon: Target },
+  { to: "/vocabulary", label: "Vocabulary", icon: BookOpen },
   { to: "/exams", label: "Practice Tests", icon: FileExam },
 ];
 
@@ -73,6 +76,8 @@ export default function Sidebar({ open = false, onClose }) {
 
   useEffect(() => {
     if (onClose) onClose();
+    // Close the mobile panel after a route change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, location.search]);
 
   const latest = user ? getLatestDiagnostic(user.id) : null;

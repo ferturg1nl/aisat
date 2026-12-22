@@ -1,8 +1,9 @@
 import { useState } from "react";
+import HighlightableText from "./HighlightableText.jsx";
 import { rwPassagesById } from "../data/index.js";
 import { letterFor } from "../lib/store.js";
 
-function Passage({ passage }) {
+function Passage({ passage, questionId }) {
   const blocks = passage.text.split(/\n\n/);
   return (
     <div className="passage-pane">
@@ -15,13 +16,13 @@ function Passage({ passage }) {
             return (
               <div className="passage-block" key={i}>
                 <strong>{label}</strong>
-                <p>{rest.join(" ")}</p>
+                <p><HighlightableText key={`${questionId}-p-${i}`} text={rest.join(" ")} /></p>
               </div>
             );
           }
           return (
             <p className="passage-block" key={i}>
-              {block}
+              <HighlightableText key={`${questionId}-p-${i}`} text={block} />
             </p>
           );
         })}
@@ -55,7 +56,7 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
 
   return (
     <div className={`question-panel${passage ? " with-passage" : ""}`}>
-      {passage && <Passage passage={passage} />}
+      {passage && <Passage passage={passage} questionId={q.id} />}
       <div className="prompt-pane">
         <div className="pane-label">Question</div>
         {q.image ? (
@@ -63,7 +64,7 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
             <img className="prompt-image" src={`${import.meta.env.BASE_URL}${q.image}`} alt="Question diagram" />
           </div>
         ) : null}
-        <p className="prompt-text">{q.prompt}</p>
+        <p className="prompt-text"><HighlightableText key={q.id} text={q.prompt} /></p>
 
         {q.type === "spr" ? (
           <div className="spr-wrap">
