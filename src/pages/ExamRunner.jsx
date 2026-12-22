@@ -392,7 +392,6 @@ function ExamRunner({ form }) {
     if (postState === "error") setPostState("idle");
   }
 
-  // ----- INTRO -----
   if (!exam || phase === "intro") {
     return (
       <IntroScreen
@@ -406,7 +405,6 @@ function ExamRunner({ form }) {
     );
   }
 
-  // ----- RESULTS -----
   if (phase === "results" && result) {
     return (
       <ResultsScreen
@@ -425,7 +423,6 @@ function ExamRunner({ form }) {
     );
   }
 
-  // ----- INTERLUDES -----
   if (phase === "route-rw" || phase === "route-math") {
     const isRw = phase === "route-rw";
     const r = isRw ? route.rw : route.math;
@@ -457,7 +454,6 @@ function ExamRunner({ form }) {
     );
   }
 
-  // ----- RUNNER -----
   const moduleInfo = MODULE_INFO[phase];
   if (!moduleInfo) return <Navigate to="/exams" replace />;
 
@@ -570,6 +566,7 @@ function ExamRunner({ form }) {
           </div>
 
           <aside className="runner-side" aria-label="Question map">
+            {desmosOpen ? <DesmosCalculator inline onClose={() => setDesmosOpen(false)} /> : null}
             <div className="palette-card">
               <div className="palette-head">
                 <div>
@@ -628,7 +625,6 @@ function ExamRunner({ form }) {
       ) : null}
 
       {calcOpen ? <CalculatorModal onClose={() => setCalcOpen(false)} /> : null}
-      {desmosOpen ? <DesmosCalculator onClose={() => setDesmosOpen(false)} /> : null}
     </div>
   );
 }
@@ -839,7 +835,6 @@ function calcEval(expression) {
   const clean = expression.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/%/g, "/100");
   if (!clean.trim() || !/^[0-9+\-*/().\s]+$/.test(clean)) return "Error";
   try {
-    // Only digits and arithmetic operators reach this point.
     const value = Function(`"use strict"; return (${clean});`)();
     if (!Number.isFinite(value)) return "Error";
     const rounded = Math.round(value * 1e10) / 1e10;
