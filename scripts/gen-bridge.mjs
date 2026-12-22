@@ -11,7 +11,7 @@ function sp(id, section, domain, skill, difficulty, prompt, answer, explanation,
 
 const ALG = "Algebra";
 const ADV = "Advanced Math";
-const PSDA = "Problem-Solving & Data Analysis";
+const PSDA = "Problem-Solving and Data Analysis";
 const GEO = "Geometry & Trigonometry";
 const II = "Information and Ideas";
 const CS = "Craft and Structure";
@@ -36,11 +36,12 @@ function shuffleOpts(correct, distractors) {
   }
   let i = 0;
   while (out.length < 4) {
-    const v = String(Number(out[0]) + (i + 1));
+    const base = Number(out[0]);
+    const v = Number.isFinite(base) ? String(base + (i + 1)) : `alt${i}`;
     if (!seen.has(v)) { seen.add(v); out.push(v); }
     i += 1;
+    if (i > 100) break;
   }
-  // shuffle
   for (let k = out.length - 1; k > 0; k--) {
     const j = Math.floor(Math.random() * (k + 1));
     [out[k], out[j]] = [out[j], out[k]];
@@ -49,7 +50,6 @@ function shuffleOpts(correct, distractors) {
   return { options: out, answer };
 }
 
-// ---------- Math Level 1: very easy ----------
 function genMathL1(count) {
   for (let i = 0; i < count; i++) {
     const t = i % 5;
@@ -86,7 +86,6 @@ function genMathL1(count) {
   }
 }
 
-// ---------- Math Level 2 ----------
 function genMathL2(count) {
   for (let i = 0; i < count; i++) {
     const t = i % 6;
@@ -137,7 +136,6 @@ function genMathL2(count) {
   }
 }
 
-// ---------- Math Level 4 ----------
 function genMathL4(count) {
   for (let i = 0; i < count; i++) {
     const t = i % 6;
@@ -188,7 +186,6 @@ function genMathL4(count) {
   }
 }
 
-// ---------- Math Level 6 ----------
 function genMathL6(count) {
   for (let i = 0; i < count; i++) {
     const t = i % 5;
@@ -235,7 +232,6 @@ function genMathL6(count) {
   }
 }
 
-// ---------- Math Level 7 ----------
 function genMathL7(count) {
   for (let i = 0; i < count; i++) {
     const t = i % 5;
@@ -275,7 +271,6 @@ function genMathL7(count) {
   }
 }
 
-// ---------- Math Level 9/10 already covered; add a few more 9 ----------
 function genMathL9(count) {
   for (let i=0;i<count;i++){
     const a=randint(2,6); const b=randint(2,6);
@@ -283,13 +278,11 @@ function genMathL9(count) {
     const {options,answer}=shuffleOpts(correct,[String(a+b),String(a*b+a),String((a+1)*b)]);
     questions.push(mc(mathId(),"math",ALG,"Equivalent Expressions",9,
       `If (x+${a})(x+${b}) expands, coefficient of x?`,options,answer,`x terms: ${a}+${b}=? Wait coeff of x is ${a+b}.`));
-    // fix prompt meaning: ask constant term instead
     questions[questions.length-1].prompt=`Constant term of (x+${a})(x+${b})?`;
     questions[questions.length-1].explanation=`Constant = ${a}*${b} = ${a*b}.`;
   }
 }
 
-// ---------- R&W generators ----------
 const RW_PASSAGES = {
   bp1: { label: "Bridge Passage 1", text: `The city of Mendoza sits at the foot of the Andes. Its canals, dug in the colonial era, still carry meltwater from the mountains to the vineyards below. Farmers here do not wait for rain; they manage a slow, predictable flow that has shaped both the landscape and the calendar of work.` },
   bp2: { label: "Bridge Passage 2", text: `In a 2021 experiment, researchers asked volunteers to estimate the weight of objects after holding them for ten seconds. Those who had first lifted a heavier object judged the second as lighter than it was. The effect faded within a minute, but it showed that perception is not a simple readout of the world; it is a comparison.` },
@@ -391,9 +384,6 @@ for (const lvl of [1,2,4,6,7]) {
   genRwTextStructure(10, lvl);
 }
 
-// Attach passages for rw central idea/inference? They don't reference passageId; fine.
-
-// Write file
 const body = `// Bridge original questions filling difficulty levels 1,2,4,6,7. Not College Board content.\n\nimport { shuffleOptions } from "./shuffle.js";\n\nexport const bridgePassages = ${JSON.stringify(RW_PASSAGES, null, 2)};\n\nexport const bridgeQuestions = ${JSON.stringify(questions, null, 2)};\n`;
 fs.writeFileSync(OUT, body);
 console.log("Bridge generated:", questions.length, "questions");
