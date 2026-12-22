@@ -88,7 +88,6 @@ function buildSession(params) {
   const mathPicks = spreadPick(mathCandidates, count - rwPicks.length);
   mathPicks.forEach((q) => picked.add(q.id));
 
-  // If one section runs short, fill the gap from the other section.
   let missing = count - rwPicks.length - mathPicks.length;
   if (missing > 0) {
     const extra = spreadPick(rwCandidates.filter((q) => !picked.has(q.id)), missing);
@@ -494,14 +493,17 @@ function PracticeSession({ sessionKey }) {
           <i style={{ width: `${((index + (isChecked ? 1 : 0)) / total) * 100}%` }} />
         </div>
 
-        <QuestionPanel
-          q={q}
-          value={value}
-          onChange={setValue}
-          disabled={isChecked}
-          revealed={isChecked}
-          result={isChecked ? (correctNow ? "correct" : "incorrect") : null}
-        />
+        <div className={`practice-question-row${desmosOpen ? " has-desmos" : ""}`}>
+          <QuestionPanel
+            q={q}
+            value={value}
+            onChange={setValue}
+            disabled={isChecked}
+            revealed={isChecked}
+            result={isChecked ? (correctNow ? "correct" : "incorrect") : null}
+          />
+          {desmosOpen ? <DesmosCalculator inline onClose={() => setDesmosOpen(false)} /> : null}
+        </div>
 
         {isChecked ? (
           <div className={`feedback${correctNow ? " is-correct" : " is-incorrect"}`}>
@@ -542,7 +544,6 @@ function PracticeSession({ sessionKey }) {
           <span>{SECTION_LABELS[q.section]} · {q.type === "spr" ? "Grid-in" : "Multiple choice"}</span>
         </div>
       </div>
-      {desmosOpen ? <DesmosCalculator onClose={() => setDesmosOpen(false)} /> : null}
     </div>
   );
 }
