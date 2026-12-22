@@ -76,7 +76,6 @@ export default function Sidebar({ open = false, onClose }) {
 
   useEffect(() => {
     if (onClose) onClose();
-    // Close the mobile panel after a route change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, location.search]);
 
