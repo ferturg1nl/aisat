@@ -7,6 +7,9 @@ import { useAuth } from "./lib/auth.jsx";
 import Home from "./pages/Home.jsx";
 import QuestionBank from "./pages/QuestionBank.jsx";
 import PracticePage from "./pages/Practice.jsx";
+import Mistakes from "./pages/Mistakes.jsx";
+import Vocabulary from "./pages/Vocabulary.jsx";
+import Patterns from "./pages/Patterns.jsx";
 import Exams from "./pages/Exams.jsx";
 import ExamRunnerPage from "./pages/ExamRunner.jsx";
 import Leaderboard from "./pages/Leaderboard.jsx";
@@ -57,6 +60,9 @@ export default function App() {
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/question-bank" element={<QuestionBank />} />
+      <Route path="/mistakes" element={<Mistakes />} />
+      <Route path="/vocabulary" element={<Vocabulary />} />
+      <Route path="/patterns" element={<Patterns />} />
       <Route path="/practice" element={<PracticePage />} />
       <Route path="/exams" element={<Exams />} />
       <Route path="/exam/:examId" element={<ExamRunnerPage />} />
