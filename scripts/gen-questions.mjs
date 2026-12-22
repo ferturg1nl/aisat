@@ -49,7 +49,9 @@ function rwId() { nRw += 1; return `gen-rw-${String(nRw).padStart(4, "0")}`; }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function randint(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 function shuffleOpts(correct, distractors) {
+  // return options array with correct first; shuffleOptions will reorder later
   const opts = [correct, ...distractors];
+  // dedup
   const seen = new Set();
   const out = [];
   for (const o of opts) {
@@ -58,6 +60,7 @@ function shuffleOpts(correct, distractors) {
     seen.add(key);
     out.push(o);
   }
+  // pad to 4
   let i = 0;
   while (out.length < 4) {
     const v = String(Number(out[0]) + (i + 1));
@@ -66,6 +69,8 @@ function shuffleOpts(correct, distractors) {
   }
   return { options: out, answer: 0 };
 }
+
+// ---------- Math generators ----------
 
 function genLinearSolve(count) {
   for (let i = 0; i < count; i++) {
@@ -106,9 +111,11 @@ function genSlope(count) {
     const y2 = randint(-6, 6);
     const num = y2 - y1;
     const den = x2 - x1;
+    // reduce
     function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
     const g = gcd(num, den);
     const correct = `${num / g}/${den / g}`.replace(/\/1$/, "").replace(/^1\//, "1/");
+    // simplify display
     let disp = (num / g) + "/" + (den / g);
     if (den / g === 1) disp = String(num / g);
     if (num / g === 0) disp = "0";
@@ -130,6 +137,7 @@ function genSystem(count) {
     const c1 = a1 * x + b1 * y;
     const a2 = randint(1, 4);
     const b2 = randint(1, 4);
+    // ensure independent
     if (a1 * b2 === a2 * b1) continue;
     const c2 = a2 * x + b2 * y;
     const correct = `(${x}, ${y})`;
@@ -233,6 +241,7 @@ function genPythagorean(count) {
     const [a, b, c] = pick(triples);
     const scale = pick([1, 2]);
     const A = a * scale, B = b * scale, C = c * scale;
+    // sometimes ask for leg
     if (Math.random() < 0.5) {
       const correct = String(A);
       const { options, answer } = shuffleOpts(correct, [String(B), String(C), String(A + 1)]);
@@ -269,7 +278,7 @@ function genCircle(count) {
       questions.push(mc(mathId(), "math", GEO, "Circles", "easy",
         `A circle has a radius of ${r} units. What is its circumference?`,
         options, answer,
-        `Area = πr^2 = π(${r}^2) = ${area}π.`));
+        `Circumference = 2πr = 2π(${r}) = ${circ}π.`));
     }
   }
 }
@@ -321,6 +330,7 @@ function genProbability(count) {
     const red = randint(2, 8);
     const blue = randint(2, 8);
     const total = red + blue;
+    // simplify fraction
     function gcd(a, b) { while (b) { [a, b] = [b, a % b]; } return a || 1; }
     const g = gcd(red, total);
     const correct = `${red / g}/${total / g}`;
@@ -345,6 +355,8 @@ function genSprLinear(count) {
   }
 }
 
+// ---------- R&W generators ----------
+
 const CONTEXT_WORDS = [
   { word: "meticulous", synonym: "careful", distractors: ["hasty", "careless", "vague"] },
   { word: "tepid", synonym: "lukewarm", distractors: ["boiling", "freezing", "enthusiastic"] },
@@ -367,10 +379,12 @@ function genWordsInContext(count) {
       `The report was remarkably ______: it summarized three years of research in just two pages.`,
       opts, answer,
       `\"${w.synonym}\" fits because the report is brief and to the point. The other choices do not match.`));
+    // adjust prompt to use the word meaningfully
     questions[questions.length - 1].prompt = `The committee's review was notably ______, covering every detail without wasting a word.`;
   }
 }
 
+// Transition templates
 const TRANSITIONS = [
   { blank: "The first prototype was too heavy to fly. ______ the team redesigned the frame using a lighter alloy.", correct: "Therefore,", opts: ["Therefore,", "However,", "Meanwhile,", "Similarly,"] },
   { blank: "The city planted thousands of trees along its hottest streets. ______ summer surface temperatures on those blocks dropped by several degrees.", correct: "As a result,", opts: ["As a result,", "By contrast,", "For example,", "Nevertheless,"] },
@@ -390,6 +404,7 @@ function genTransitions(count) {
   }
 }
 
+// Boundaries templates
 const BOUNDARIES = [
   { prompt: "The museum's new wing ______ opens to the public on Friday, will feature works by local artists.", opts: ["which", "who", "whose", "it"], answer: 0, expl: "\"Which\" introduces the nonessential clause describing the wing." },
   { prompt: "The passengers had nearly given up hope, ______ the ferry finally departed at dawn.", opts: ["yet", "so", "for", "or"], answer: 0, expl: "The two ideas contrast; \"yet\" shows that contrast." },
@@ -404,6 +419,7 @@ function genBoundaries(count) {
   }
 }
 
+// Form/structure/sense
 const FSS = [
   { prompt: "By the time the researchers arrived, the tide ______ already covered the lower path.", opts: ["had", "have", "has", "having"], answer: 0, expl: "The action was completed before a past moment, so the past perfect \"had covered\" is required." },
   { prompt: "The novel's structure is unusual: each chapter ______ told from a different character's perspective, and none of the narrators knows the full story.", opts: ["is", "are", "were", "have been"], answer: 0, expl: "The subject \"each chapter\" is singular; present tense matches \"knows\"." },
@@ -417,6 +433,7 @@ function genFSS(count) {
   }
 }
 
+// Rhetorical synthesis
 const SYNTH = [
   {
     prompt: "While researching the painter Clara Peeters, a student takes these notes: (1) Peeters was active in Antwerp in the early 1600s. (2) She often painted her own reflection in the shiny objects on her tables. (3) These reflections are easy to miss at first glance. The student wants to emphasize how Peeters included herself in her still lifes. Which choice best accomplishes this goal?",
@@ -439,9 +456,48 @@ function genSynth(count) {
   }
 }
 
+// ---------- Run generators to reach target ----------
+
 const TARGET_TOTAL_NEW = 300;
+// math heavy
+genLinearSolve(60);
+genLinearEval(40);
+genSlope(30);
+genSystem(30);
+genQuadraticRoots(40);
+genVertex(25);
+genExponent(25);
+genPercent(25);
+genRatio(25);
+genMean(25);
+genPythagorean(30);
+genCircle(25);
+genTriangleArea(25);
+genRectArea(25);
+genCylinder(20);
+genProbability(25);
+genSprLinear(40);
 
-function genLinearSolve(count) { /* already defined above */ }
-// ... (rest omitted for brevity? no, full file) 
+// rw
+genWordsInContext(20);
+genTransitions(20);
+genBoundaries(20);
+genFSS(20);
+genSynth(10);
 
-// Actually the file content is above; just push it.
+// top up math if needed
+while (questions.length < TARGET_TOTAL_NEW) {
+  genLinearSolve(50);
+  genQuadraticRoots(50);
+  genPercent(50);
+  if (questions.length >= TARGET_TOTAL_NEW) break;
+}
+
+// Trim to target
+const final = questions;
+
+// Write file
+const body = `// Auto-generated original questions. Not College Board content.\n\nexport const generatedQuestions = ${JSON.stringify(final, null, 2)};\n`;
+fs.writeFileSync(OUT, body);
+console.log("Generated", final.length, "questions (math", final.filter(q => q.section === "math").length, "rw", final.filter(q => q.section === "rw").length, ")");
+console.log("math ids", nMath, "rw ids", nRw);
