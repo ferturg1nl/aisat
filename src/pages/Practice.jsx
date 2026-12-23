@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import QuestionPanel from "../components/QuestionPanel.jsx";
 import DesmosCalculator from "../components/DesmosCalculator.jsx";
+import MathReference from "../components/MathReference.jsx";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -42,6 +43,37 @@ function spreadPick(pool, count) {
   return picks;
 }
 
+function getWeakDomains() {
+  try {
+    const attempts = JSON.parse(localStorage.getItem("redline.attempts.v1") || "{}");
+    const byDomain = {};
+    for (const [id, a] of Object.entries(attempts)) {
+      // need question domain; look up in data not available here, skip precise; fallback to diagnostic weakDomains
+    }
+    const diagRaw = localStorage.getItem("redline.user." + (JSON.parse(localStorage.getItem("redline.session.v1") || "null")) + ".diagnostics.v1");
+    if (diagRaw) {
+      const list = JSON.parse(diagRaw);
+      if (Array.isArray(list) && list[0]?.weakDomains) {
+        return list[0].weakDomains.map((d) => d.name);
+      }
+    }
+  } catch {}
+  return [];
+}
+
+function adaptiveDifficulty() {
+  try {
+    const attempts = JSON.parse(localStorage.getItem("redline.attempts.v1") || "{}");
+    const vals = Object.values(attempts);
+    if (vals.length < 5) return null;
+    const correct = vals.filter((a) => a.status === "correct").length;
+    const acc = correct / vals.length;
+    if (acc >= 0.8) return "high";
+    if (acc <= 0.5) return "low";
+  } catch {}
+  return null;
+}
+
 function buildSession(params) {
   const mode = params.get("mode") || "quick";
   const idsParam = params.get("ids");
@@ -70,11 +102,16 @@ function buildSession(params) {
   const section = params.get("section");
   const domain = params.get("domain");
   const difficulty = params.get("difficulty");
+  const weak = mode === "weak";
+  const weakDomains = weak ? getWeakDomains() : [];
+  const adapt = params.get("adaptive") === "1" ? adaptiveDifficulty() : null;
 
   const keep = (q) =>
     (!section || q.section === section) &&
     (!domain || q.domain === domain) &&
-    (!difficulty || Number(q.difficulty) === Number(difficulty));
+    (!difficulty || Number(q.difficulty) === Number(difficulty)) &&
+    (!weak || weakDomains.length === 0 || weakDomains.includes(q.domain)) &&
+    (!adapt || (adapt === "high" ? Number(q.difficulty) >= 6 : adapt === "low" ? Number(q.difficulty) <= 4 : true));
   const rwCandidates = rwPool.filter(keep);
   const mathCandidates = mathPool.filter(keep);
 
@@ -88,6 +125,7 @@ function buildSession(params) {
   const mathPicks = spreadPick(mathCandidates, count - rwPicks.length);
   mathPicks.forEach((q) => picked.add(q.id));
 
+  // If one section runs short, fill the gap from the other section.
   let missing = count - rwPicks.length - mathPicks.length;
   if (missing > 0) {
     const extra = spreadPick(rwCandidates.filter((q) => !picked.has(q.id)), missing);
@@ -111,7 +149,11 @@ function buildSession(params) {
   }
 
   const scope = domain || (section === "rw" ? "Reading & Writing" : section === "math" ? "Math" : "Quick set");
-  const title = mode === "plan" ? `Study plan Â· ${scope}` : `Quick set Â· ${list.length} questions`;
+  const title = mode === "weak"
+    ? `Weak-skill drill Â· ${list.length} questions`
+    : mode === "plan"
+      ? `Study plan Â· ${scope}`
+      : `Quick set Â· ${list.length} questions`;
   return { mode: "quick", title, questions: list.slice(0, count) };
 }
 
@@ -126,18 +168,19 @@ function PracticeSession({ sessionKey }) {
   const session = useMemo(() => buildSession(new URLSearchParams(sessionKey)), [sessionKey]);
 
   const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState({});
+  const [answers,  setAnswers] = useState({});
   const [checked, setChecked] = useState({});
-  const [skipped, setSkipped] = useState({});
+  const [skipped,  setSkipped] = useState({});
   const [bookmarks, setBookmarks] = useState(() => getBookmarks());
   const [finished, setFinished] = useState(false);
   const [elapsed, setElapsed] = useState(0);
-  const [finalElapsed, setFinalElapsed] = useState(0);
+  const [finalElapsed,  setFinalElapsed] = useState(0);
   const [name, setNameInput] = useState(() => getName());
   const [postState, setPostState] = useState("idle");
-  const [postError, setPostError] = useState("");
+  const [postError,  setPostErros] = useState("");
   const [reviewOpen, setReviewOpen] = useState(false);
   const [desmosOpen, setDesmosOpen] = useState(false);
+  const [referenceOpen,  setReferenceOpen] = useState(false);
   const startRef = useRef(Date.now());
 
   const total = session.questions.length;
@@ -154,7 +197,7 @@ function PracticeSession({ sessionKey }) {
       const value = answers[item.id];
       const wasChecked = Boolean(checked[item.id]);
       const status = wasChecked && isAnswered(item, value) ? (isCorrect(item, value) ? "correct" : "incorrect") : "skipped";
-      return { q: item, number: i + 1, status, value, correct: isCorrect(item, value) };
+      return { q: item, number: i + 1, status, value, correct:  isCorrect(item, value) };
     });
     const correct = items.filter((item) => item.status === "correct").length;
     const incorrect = items.filter((item) => item.status === "incorrect").length;
@@ -263,17 +306,17 @@ function PracticeSession({ sessionKey }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not post your score. Try again.");
-      setName(clean);
+      setName(clean");
       setPostState("posted");
     } catch (err) {
-      setPostError(err.message || "Could not post your score. Try again.");
+      setPostError(årr.message || "Could not post your score. Try again.");
       setPostState("error");
     }
   }
 
   function retryMissed() {
-    const ids = result.missed.map((item) => item.q.id).join(",");
-    if (ids) navigate(`/practice?mode=retry&ids=${ids}&t=${Date.now()}`);
+    const ids_retry = result.missed.map((item) => item.q.d).join(",");
+    if (ids_retry) navigate(`/practice?mode=retry&ids=${ids_retry}&t=${Date.now()}`);
   }
 
   if (finished) {
@@ -399,151 +442,4 @@ function PracticeSession({ sessionKey }) {
                 <span className="mono-label">REVIEW</span>
                 <h2>{result.missed.length ? "What to review" : "Every question"}</h2>
               </div>
-              <button type="button" className="text-btn" onClick={() => setReviewOpen((v) => !v)}>
-                {reviewOpen ? "Hide answers" : "Show all answers"}
-              </button>
-            </div>
-            <p className="result-review-lede">
-              {result.missed.length
-                ? "Missed questions are listed first. Read the explanation before you retry."
-                : "Nothing missed. Open the review if you want to check the reasoning again."}
-            </p>
-
-            {reviewOpen ? (
-              <div className="review-list">
-                {[...result.items]
-                  .sort((a, b) => Number(a.status === "correct") - Number(b.status === "correct"))
-                  .map((item) => (
-                    <article className={`review-card review-${item.status}`} key={item.q.id}>
-                      <div className="review-card-head">
-                        <span className="review-num">Q{String(item.number).padStart(2, "0")}</span>
-                        <div className="review-tags">
-                          <span className={`tag tag-section tag-${item.q.section}`}>{SECTION_SHORT[item.q.section]}</span>
-                          <span>{item.q.domain}</span>
-                          <span className={`status-pill status-${item.status}`}>
-                            {item.status === "correct" ? <Check size={13} /> : item.status === "incorrect" ? <Close size={13} /> : null}
-                            {item.status === "correct" ? "Correct" : item.status === "incorrect" ? "Incorrect" : "Skipped"}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="review-prompt">{item.q.prompt}</p>
-                      <div className="review-answers">
-                        <div>
-                          <span>Your answer</span>
-                          <strong>{item.status === "skipped" ? "No answer" : answerText(item.q, item.value)}</strong>
-                        </div>
-                        <div>
-                          <span>Correct answer</span>
-                          <strong>{answerText(item.q, item.q.answer)}</strong>
-                        </div>
-                      </div>
-                      <p className="review-explanation">{item.q.explanation}</p>
-                    </article>
-                  ))}
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="practice-page">
-      <div className="practice-bar">
-        <div className="container practice-bar-inner">
-          <Link className="back-link" to="/question-bank"><ChevronLeft size={16} /> Question bank</Link>
-          <span className="practice-bar-title">{session.title}</span>
-          <span className="timer-pill"><Clock size={15} /> {formatClock(elapsed)}</span>
-        </div>
-      </div>
-
-      <div className="container practice-wrap">
-        <div className="practice-meta">
-          <div className="practice-count">
-            <span className="mono-label">QUESTION</span>
-            <strong>{String(index + 1).padStart(2, "0")}<i> / {String(total).padStart(2, "0")}</i></strong>
-          </div>
-          <div className="practice-tags">
-            <span className={`tag tag-section tag-${q.section}`}>{SECTION_SHORT[q.section]}</span>
-            <span>{q.domain}</span>
-            <i aria-hidden="true" />
-            <span>{q.skill}</span>
-            <span className={`diff diff-${q.difficulty}`}>{DIFFICULTY_LABELS[q.difficulty]}</span>
-          </div>
-          <div className="practice-tools">
-            <button
-              type="button"
-              className={`icon-btn${saved ? " is-on" : ""}`}
-              aria-label={saved ? "Remove bookmark" : "Save question"}
-              aria-pressed={saved}
-              onClick={onBookmark}
-            >
-              <Bookmark size={18} filled={saved} />
-            </button>
-            {!isChecked ? (
-              <button type="button" className="text-btn" onClick={handleSkip}>Skip question</button>
-            ) : null}
-            {q.section === "math" ? (
-              <button type="button" className="text-btn" onClick={() => setDesmosOpen(true)}>Desmos</button>
-            ) : null}
-          </div>
-        </div>
-        <div className="progress-rail" aria-hidden="true">
-          <i style={{ width: `${((index + (isChecked ? 1 : 0)) / total) * 100}%` }} />
-        </div>
-
-        <div className={`practice-question-row${desmosOpen ? " has-desmos" : ""}`}>
-          <QuestionPanel
-            q={q}
-            value={value}
-            onChange={setValue}
-            disabled={isChecked}
-            revealed={isChecked}
-            result={isChecked ? (correctNow ? "correct" : "incorrect") : null}
-          />
-          {desmosOpen ? <DesmosCalculator inline onClose={() => setDesmosOpen(false)} /> : null}
-        </div>
-
-        {isChecked ? (
-          <div className={`feedback${correctNow ? " is-correct" : " is-incorrect"}`}>
-            <div className="feedback-head">
-              <span className="feedback-icon">{correctNow ? <Check size={22} /> : <Close size={22} />}</span>
-              <div>
-                <span className="mono-label">{correctNow ? "CORRECT" : "NOT QUITE"}</span>
-                <h3>{correctNow ? "That is the one." : "Here is the move."}</h3>
-              </div>
-              <span className="feedback-answer">Answer: {answerText(q, q.answer)}</span>
-            </div>
-            <p>{q.explanation}</p>
-          </div>
-        ) : null}
-
-        <div className="practice-actions">
-          <button type="button" className="btn btn-ghost" onClick={handlePrev} disabled={index === 0}>
-            <ChevronLeft /> Previous
-          </button>
-          <div className="practice-actions-right">
-            {!isChecked ? (
-              <>
-                <span className="practice-note">{hasValue ? "Locked in?" : "Pick an answer to continue."}</span>
-                <button type="button" className="btn btn-primary" disabled={!hasValue} onClick={handleCheck}>
-                  Check answer <Check />
-                </button>
-              </>
-            ) : (
-              <button type="button" className="btn btn-primary" onClick={handleNext}>
-                {index === total - 1 ? "Finish & see results" : "Next question"} <ArrowRight />
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="practice-legend">
-          <span><Bookmark size={14} /> Saved questions come back in the bank under &ldquo;Saved&rdquo;.</span>
-          <span>{SECTION_LABELS[q.section]} Â· {q.type === "spr" ? "Grid-in" : "Multiple choice"}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
+              <button type="button" className="text-btn" onClick={() => setReviewOpen((v& ­©
