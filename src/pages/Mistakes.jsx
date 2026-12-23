@@ -11,7 +11,9 @@ import {
   ensureMistakeEntries,
   getMistakeEntry,
   getMistakeMeta,
+  isMistakeDue,
   markMistakeCorrected,
+  recordMistakeReview,
   setMistakeNote,
 } from "../lib/mistakes.js";
 
@@ -22,6 +24,7 @@ export default function Mistakes() {
   const [section, setSection] = useState("all");
   const [domain, setDomain] = useState("all");
   const [showCorrected, setShowCorrected] = useState(false);
+  const [dueOnly, setDueOnly] = useState(false);
   const [notesDraft, setNotesDraft] = useState({});
   const [expanded, setExpanded] = useState({});
 
@@ -58,7 +61,8 @@ export default function Mistakes() {
     })
     .filter((row) => (section === "all" || row.q.section === section))
     .filter((row) => (domain === "all" || row.q.domain === domain))
-    .filter((row) => (showCorrected ? true : !row.meta.corrected));
+    .filter((row) => (showCorrected ? true : !row.meta.corrected))
+    .filter((row) => (dueOnly ? isMistakeDue(user.id, row.id) : true));
 
   const totalMissed = missedIds.length;
   const correctedCount = missedIds.filter((id) => meta[id]?.corrected).length;
@@ -122,6 +126,10 @@ export default function Mistakes() {
           <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13 }}>
             <input type="checkbox" checked={showCorrected} onChange={(e) => setShowCorrected(e.target.checked)} />
             Show corrected
+          </label>
+          <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13 }}>
+            <input type="checkbox" checked={dueOnly} onChange={(e) => setDueOnly(e.target.checked)} />
+            Due for review only
           </label>
           <button type="button" className="btn btn-primary btn-sm" disabled={!items.length} onClick={retryAll}>
             Retry these ({items.length}) <ArrowRight size={14} />
