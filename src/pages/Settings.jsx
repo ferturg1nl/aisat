@@ -4,11 +4,17 @@ import AccountGate from "../components/AccountGate.jsx";
 import { ArrowRight, Check, Close } from "../components/Icons.jsx";
 import { useAuth } from "../lib/auth.jsx";
 import { exportAccountData, importAccountData } from "../lib/progress.js";
+import { getA11yPrefs, setA11yPref } from "../lib/a11y.js";
 
 export default function Settings() {
   const { user } = useAuth();
   const [status, setStatus] = useState("");
   const fileRef = useRef(null);
+  const [prefs, setPrefs] = useState(getA11yPrefs());
+  function updatePref(key, value) {
+    setA11yPref(key, value);
+    setPrefs(getA11yPrefs());
+  }
 
   if (!user) {
     return (
@@ -77,6 +83,37 @@ export default function Settings() {
           <p style={{ fontSize: 14 }}>Upload a backup file to restore your progress on this device.</p>
           <input ref={fileRef} type="file" accept="application/json" onChange={handleImport} style={{ display: "none" }} />
           <button type="button" className="btn btn-outline" onClick={() => fileRef.current?.click()}>Choose backup file <ArrowRight size={14} /></button>
+        </div>
+        <div className="panel" style={{ padding: 20, marginBottom: 16 }}>
+          <h2 style={{ marginTop: 0 }}>Accessibility</h2>
+          <p style={{ fontSize: 14 }}>Adjust how the site looks and moves. Saved on this device.</p>
+          <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
+            <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <span>Font size</span>
+              <select value={prefs.fontSize} onChange={(e) => updatePref("fontSize", e.target.value)} style={{ padding: "6px 10px", borderRadius: 8 }}>
+                <option value="sm">Small</option>
+                <option value="md">Medium</option>
+                <option value="lg">Large</option>
+                <option value="xl">Extra large</option>
+              </select>
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <input type="checkbox" checked={prefs.dyslexic} onChange={(e) => updatePref("dyslexic", e.target.checked)} />
+              Dyslexia-friendly font
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <input type="checkbox" checked={prefs.reducedMotion} onChange={(e) => updatePref("reducedMotion", e.target.checked)} />
+              Reduce motion
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <input type="checkbox" checked={prefs.highContrast} onChange={(e) => updatePref("highContrast", e.target.checked)} />
+              High contrast
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <input type="checkbox" checked={prefs.colorBlind} onChange={(e) => updatePref("colorBlind", e.target.checked)} />
+              Color-blind friendly labels
+            </label>
+          </div>
         </div>
         <div className="panel" style={{ padding: 20, marginBottom: 16 }}>
           <h2 style={{ marginTop: 0 }}>Print to PDF</h2>
