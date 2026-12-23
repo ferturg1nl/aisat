@@ -1,5 +1,3 @@
-// Per-account mistake log: notes and "corrected" status for missed questions.
-
 const PREFIX = "redline.user.";
 const SUFFIX = ".mistakeMeta.v1";
 
@@ -15,9 +13,7 @@ function read(key, fallback) {
 function write(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Ignore blocked storage.
-  }
+  } catch {}
 }
 
 function emit() {
@@ -44,6 +40,13 @@ function saveMistakeMeta(userId, meta) {
 export function getMistakeEntry(userId, questionId) {
   const meta = getMistakeMeta(userId);
   return meta[questionId] || { note: "", corrected: false, correctedAt: null, addedAt: null };
+}
+
+export function setMistakeTag(userId, questionId, tag) {
+  const meta = getMistakeMeta(userId);
+  const prev = meta[questionId] || { note: "", corrected: false, correctedAt: null, addedAt: new Date().toISOString() };
+  meta[questionId] = { ...prev, tag: tag || null, addedAt: prev.addedAt || new Date().toISOString() };
+  return saveMistakeMeta(userId, meta);
 }
 
 export function setMistakeNote(userId, questionId, note) {
