@@ -10,7 +10,9 @@ import {
   TrendUp,
 } from "../components/Icons.jsx";
 import { useAuth } from "../lib/auth.jsx";
-import { SECTION_LABELS } from "../data/index.js";
+import { SECTION_LABELS, questionById } from "../data/index.js";
+import { getAttempts } from "../lib/store.js";
+import { getMistakeMeta } from "../lib/mistakes.js";
 import {
   daysUntil,
   formatTestDate,
@@ -95,6 +97,20 @@ export default function Analytics() {
 
   const latest = getLatestDiagnostic(user.id);
   const history = getDiagnosticHistory(user.id);
+  const attempts = getAttempts();
+  const mistakeMeta = getMistakeMeta(user.id);
+  const domainMiss = {};
+  for (const [id, a] of Object.entries(attempts)) {
+    const q = questionById[id];
+    if (!q) continue;
+    if (!domainMiss[q.domain]) domainMiss[q.domain] = { name: q.domain, section: q.section, missed: 0, total: 0 };
+    domainMiss[q.domain].total += 1;
+    if (a.status !== "correct") domainMiss[q.domain].missed += 1;
+  }
+  const weakDomains = Object.values(domainMiss)
+    .filter((d) => d.total >= 3)
+    .sort((a, b) => b.missed / b.total - a.missed / a.total)
+    .slice(0, 6);
   void tick;
   const days = daysUntil(user.testDate);
 
@@ -224,6 +240,37 @@ export default function Analytics() {
                   </div>
                 ))}
               </div>
+            </section>
+
+            <section className="panel analytics-domains">
+              <div className="dash-panel-head">
+                <div>
+                  <span className="mono-label">WEAKNESS DASHBOARD</span>
+                  <h2>Domains you miss most in practice</h2>
+                </div>
+                <Link className="text-link" to="/mistakes">Mistake review <ArrowRight size={15} /></Link>
+              </div>
+              {weakDomains.length === 0 ? (
+                <p style={{ fontSize: 14, color: "#6b6560" }}>Practice more questions to see your weakness dashboard.</p>
+              ) : (
+                <div className="analytics-domain-list">
+                  {weakDomains.map((row) => (
+                    <div className="analytics-domain-row" key={row.name}>
+                      <div className="analytics-domain-main">
+                        <span className={`tag tag-section tag-${row.section}`}>{row.section === "rw" ? "R&W" : "MATH"}</span>
+                        <div>
+                          <strong>{row.name}</strong>
+                          <small>{row.missed} missed of {row.total} attempted</small>
+                        </div>
+                      </div>
+                      <div className="analytics-domain-bar">
+                        <div className="breakdown-track"><i style={{ width: `${(row.missed / row.total) * 100}%` }} /></div>
+                      </div>
+                      <b className="is-low">{Math.round((row.missed / row.total) * 100)}%</b>
+                    </div>
+                  ))}
+                </div>
+              )}
             </section>
 
             <section className="panel analytics-history">
