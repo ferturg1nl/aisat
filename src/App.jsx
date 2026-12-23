@@ -10,6 +10,8 @@ import PracticePage from "./pages/Practice.jsx";
 import Mistakes from "./pages/Mistakes.jsx";
 import Vocabulary from "./pages/Vocabulary.jsx";
 import Patterns from "./pages/Patterns.jsx";
+import Saved from "./pages/Saved.jsx";
+import Achievements from "./pages/Achievements.jsx";
 import Exams from "./pages/Exams.jsx";
 import ExamRunnerPage from "./pages/ExamRunner.jsx";
 import Leaderboard from "./pages/Leaderboard.jsx";
@@ -17,6 +19,7 @@ import Diagnostic from "./pages/Diagnostic.jsx";
 import Onboarding from "./pages/Onboarding.jsx";
 import StudyPlan from "./pages/StudyPlan.jsx";
 import Analytics from "./pages/Analytics.jsx";
+import Settings from "./pages/Settings.jsx";
 import { SignupPage, LoginPage } from "./pages/Account.jsx";
 
 function NotFound() {
@@ -57,12 +60,15 @@ export default function App() {
       <Route path="/diagnostic" element={<Diagnostic />} />
       <Route path="/plan" element={<StudyPlan />} />
       <Route path="/analytics" element={<Analytics />} />
+      <Route path="/settings" element={<Settings />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/question-bank" element={<QuestionBank />} />
       <Route path="/mistakes" element={<Mistakes />} />
       <Route path="/vocabulary" element={<Vocabulary />} />
       <Route path="/patterns" element={<Patterns />} />
+      <Route path="/saved" element={<Saved />} />
+      <Route path="/achievements" element={<Achievements />} />
       <Route path="/practice" element={<PracticePage />} />
       <Route path="/exams" element={<Exams />} />
       <Route path="/exam/:examId" element={<ExamRunnerPage />} />
