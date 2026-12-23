@@ -61,8 +61,37 @@ export function markMistakeCorrected(userId, questionId, corrected = true) {
     corrected: Boolean(corrected),
     correctedAt: corrected ? new Date().toISOString() : null,
     addedAt: prev.addedAt || new Date().toISOString(),
+    nextReview: corrected ? Date.now() + 7 * 86400000 : (prev.nextReview || Date.now()),
+    streak: corrected ? (prev.streak || 0) + 1 : 0,
   };
   return saveMistakeMeta(userId, meta);
+}
+
+export function recordMistakeReview(userId, questionId, correct) {
+  const meta = getMistakeMeta(userId);
+  const prev = meta[questionId] || { note: "", addedAt: new Date().toISOString(), streak: 0 };
+  const now = Date.now();
+  const nextStreak = correct ? (prev.streak || 0) + 1 : 0;
+  const days = correct ? Math.min(30, Math.pow(2, nextStreak)) : 1;
+  meta[questionId] = {
+    ...prev,
+    corrected: correct ? true : (prev.corrected || false),
+    correctedAt: correct ? new Date().toISOString() : prev.correctedAt,
+    addedAt: prev.addedAt || new Date().toISOString(),
+    lastReviewed: now,
+    nextReview: now + days * 86400000,
+    streak: nextStreak,
+    reviews: (prev.reviews || 0) + 1,
+  };
+  saveMistakeMeta(userId, meta);
+  return meta[questionId];
+}
+
+export function isMistakeDue(userId, questionId) {
+  const m = getMistakeEntry(userId, questionId);
+  if (!m || !m.addedAt) return true;
+  if (!m.nextReview) return true;
+  return Date.now() >= m.nextReview;
 }
 
 export function ensureMistakeEntries(userId, questionIds) {
