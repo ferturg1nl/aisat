@@ -23,6 +23,7 @@ const NAV_HOME = [
   { to: "/", label: "Dashboard", icon: Grid, end: true },
   { to: "/plan", label: "Study Plan", icon: Clipboard, badge: "NEW" },
   { to: "/analytics", label: "Analytics", icon: Bars },
+  { to: "/settings", label: "Settings", icon: Bars },
   { to: "/leaderboard", label: "Study League", icon: Trophy },
 ];
 
@@ -32,8 +33,10 @@ const NAV_EXPLORE = [
   { to: "/question-bank", label: "Question Bank", icon: BookOpen },
   { to: "/practice?mode=quick&count=10", label: "Learn and practice", icon: Pencil, practice: true },
   { to: "/mistakes", label: "Mistake Review", icon: BookOpen },
+  { to: "/saved", label: "Saved Questions", icon: BookOpen },
   { to: "/patterns", label: "Pattern Master", icon: Target },
   { to: "/vocabulary", label: "Vocabulary", icon: BookOpen },
+  { to: "/achievements", label: "Achievements", icon: Trophy },
   { to: "/exams", label: "Practice Tests", icon: FileExam },
 ];
 
