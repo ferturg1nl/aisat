@@ -15,6 +15,7 @@ import {
   markMistakeCorrected,
   recordMistakeReview,
   setMistakeNote,
+  setMistakeTag,
 } from "../lib/mistakes.js";
 
 export default function Mistakes() {
@@ -25,6 +26,7 @@ export default function Mistakes() {
   const [domain, setDomain] = useState("all");
   const [showCorrected, setShowCorrected] = useState(false);
   const [dueOnly, setDueOnly] = useState(false);
+  const [tagFilter, setTagFilter] = useState("all");
   const [notesDraft, setNotesDraft] = useState({});
   const [expanded, setExpanded] = useState({});
 
@@ -62,7 +64,8 @@ export default function Mistakes() {
     .filter((row) => (section === "all" || row.q.section === section))
     .filter((row) => (domain === "all" || row.q.domain === domain))
     .filter((row) => (showCorrected ? true : !row.meta.corrected))
-    .filter((row) => (dueOnly ? isMistakeDue(user.id, row.id) : true));
+    .filter((row) => (dueOnly ? isMistakeDue(user.id, row.id) : true))
+    .filter((row) => (tagFilter === "all" ? true : (row.meta.tag || "none") === tagFilter));
 
   const totalMissed = missedIds.length;
   const correctedCount = missedIds.filter((id) => meta[id]?.corrected).length;
@@ -131,6 +134,14 @@ export default function Mistakes() {
             <input type="checkbox" checked={dueOnly} onChange={(e) => setDueOnly(e.target.checked)} />
             Due for review only
           </label>
+          <select value={tagFilter} onChange={(e) => setTagFilter(e.target.value)} style={{ padding: "6px 10px", borderRadius: 8 }}>
+            <option value="all">All tags</option>
+            <option value="careless">Careless</option>
+            <option value="concept">Concept</option>
+            <option value="time">Time pressure</option>
+            <option value="vocab">Vocabulary</option>
+            <option value="none">Untagged</option>
+          </select>
           <button type="button" className="btn btn-primary btn-sm" disabled={!items.length} onClick={retryAll}>
             Retry these ({items.length}) <ArrowRight size={14} />
           </button>
@@ -160,6 +171,7 @@ export default function Mistakes() {
                       <span>{q.skill}</span>
                       <span className={`diff diff-${q.difficulty}`}>{q.difficulty}</span>
                       {row.meta.corrected ? <span className="status-pill status-correct">Corrected</span> : <span className="status-pill status-incorrect">Missed</span>}
+                      {row.meta.tag ? <span className="status-pill">{row.meta.tag}</span> : null}
                     </div>
                     <p className="bank-q-prompt">{q.prompt.slice(0, 200)}{q.prompt.length > 200 ? "…" : ""}</p>
                     <div className="bank-q-foot">
@@ -181,6 +193,20 @@ export default function Mistakes() {
                             rows={3}
                             style={{ width: "100%", padding: 8, borderRadius: 8, border: "1px solid #ccc", fontFamily: "inherit", fontSize: 13 }}
                           />
+                        </div>
+                        <div style={{ marginTop: 10 }}>
+                          <label style={{ display: "block", fontSize: 12, fontWeight: 600, marginBottom: 4 }}>Tag (why you missed it)</label>
+                          <select
+                            value={row.meta.tag || ""}
+                            onChange={(e) => { setMistakeTag(user.id, row.id, e.target.value || null); setTick((v) => v + 1); }}
+                            style={{ padding: "6px 10px", borderRadius: 8, border: "1px solid #ccc", fontFamily: "inherit", fontSize: 13 }}
+                          >
+                            <option value="">No tag</option>
+                            <option value="careless">Careless</option>
+                            <option value="concept">Concept</option>
+                            <option value="time">Time pressure</option>
+                            <option value="vocab">Vocabulary</option>
+                          </select>
                         </div>
                         <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
                           <button type="button" className="btn btn-outline btn-xs" onClick={() => retryOne(row.id)}>
