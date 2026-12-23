@@ -14,8 +14,11 @@ import {
   TrendUp,
 } from "../components/Icons.jsx";
 import { useAuth } from "../lib/auth.jsx";
-import { DOMAINS, SECTION_LABELS, TOTAL_QUESTIONS } from "../data/index.js";
+import { DOMAINS, SECTION_LABELS, TOTAL_QUESTIONS, questions } from "../data/index.js";
+import { bumpStreak, getStreak, getQotd, setQotd, isQotdFresh, evaluateAchievements } from "../lib/progress.js";
 import { getAttempts } from "../lib/store.js";
+import { getMistakeMeta } from "../lib/mistakes.js";
+import { getVocabProgress } from "../lib/vocab.js";
 import { buildStudyPlan, planStats } from "../lib/diagnostic.js";
 import {
   countdownParts,
@@ -168,6 +171,34 @@ export default function Home() {
   const stats = planStats(plan, progress);
   const attempts = getAttempts();
   const attemptList = Object.values(attempts);
+  const streak = user ? bumpStreak(user.id) : { current: 0, longest: 0 };
+  if (user) {
+    const attempts = getAttempts();
+    const correct = Object.values(attempts).filter((a) => a.status === "correct").length;
+    const diag = getDiagnosticHistory(user.id);
+    const mistakeMeta = getMistakeMeta(user.id);
+    const corrected = Object.values(mistakeMeta).filter((m) => m.corrected).length;
+    const vocabCount = Object.values(getVocabProgress(user.id)).filter((v) => v.saved).length;
+    evaluateAchievements(user.id, {
+      diagnostics: diag.length,
+      correct,
+      streak: streak.current,
+      exams: 0,
+      corrected,
+      vocab: vocabCount,
+      score: diag[0]?.score || 0,
+      perfectSets: 0,
+    });
+  }
+
+  let qotd = user ? getQotd(user.id) : null;
+  if (user && !isQotdFresh(user.id)) {
+    const dayNum = Math.floor(Date.now() / 86400000);
+    const pick = questions[dayNum % questions.length];
+    qotd = { id: pick.id, day: new Date().toISOString().slice(0, 10) };
+    setQotd(user.id, qotd);
+  }
+  const qotdQuestion = qotd ? questions.find((q) => q.id === qotd.id) : null;
   const solved = attemptList.length;
   const correctAttempts = attemptList.filter((item) => item.status === "correct").length;
   const accuracy = solved ? Math.round((correctAttempts / solved) * 100) : 0;
@@ -349,28 +380,39 @@ export default function Home() {
                       </Link>
                     ))}
                   </div>
-                  <Link className="btn btn-outline btn-block btn-sm" to="/analytics">
-                    Open analytics <ArrowRight size={15} />
-                  </Link>
                 </>
               ) : (
-                <div className="dash-score-empty">
-                  <p>Your estimated score, range, and weakest domains appear here after the diagnostic.</p>
-                  <Link className="btn btn-primary btn-block btn-sm" to="/diagnostic">
-                    Take diagnostic <ArrowRight size={15} />
-                  </Link>
+                <div className="dash-empty-aside">
+                  <p>No baseline yet. Take the diagnostic to see your estimate here.</p>
+                  <Link className="btn btn-primary btn-block btn-sm" to="/diagnostic">Take diagnostic <ArrowRight size={14} /></Link>
                 </div>
               )}
             </div>
 
-            <div className="panel dash-quick">
-              <div className="dash-panel-head">
-                <div>
-                  <span className="mono-label">QUICK PRACTICE</span>
-                  <h3>Keep moving</h3>
-                </div>
+            <div className="panel dash-score-card">
+              <div className="dash-score-head">
+                <span className="mono-label">DAILY STREAK</span>
+                <span style={{ fontWeight: 700 }}>{streak.current} 🔥</span>
               </div>
+              <p style={{ fontSize: 13, margin: "6px 0 10px" }}>Longest: {streak.longest} days. Keep studying daily.</p>
+              {qotdQuestion ? (
+                <>
+                  <span className="mono-label">QUESTION OF THE DAY</span>
+                  <p style={{ fontSize: 13, margin: "6px 0 10px" }}>{qotdQuestion.prompt.slice(0, 120)}…</p>
+                  <Link className="btn btn-outline btn-block btn-sm" to={`/practice?mode=single&ids=${qotdQuestion.id}`}>Try it <ArrowRight size={14} /></Link>
+                </>
+              ) : null}
+              <div style={{ marginTop: 12 }}>
+                <span className="mono-label">QUESTION OF THE WEEK</span>
+                <p style={{ fontSize: 13, margin: "6px 0 10px" }}>A harder challenge. Try a 5-question hard set.</p>
+                <Link className="btn btn-outline btn-block btn-sm" to="/practice?difficulty=9&count=5">Try hard set <ArrowRight size={14} /></Link>
+              </div>
+            </div>
+
+            <div className="panel dash-shortcuts">
+              <span className="mono-label">QUICK ACTIONS</span>
               <Link to="/practice?mode=quick&count=10"><PencilIcon /> 10-question mixed set <ArrowRight size={14} /></Link>
+              <Link to="/practice?mode=weak&count=10">Weak-skill drill <ArrowRight size={14} /></Link>
               <Link to="/question-bank"><BookOpen size={17} /> Open the {TOTAL_QUESTIONS}-question bank <ArrowRight size={14} /></Link>
               <Link to="/exams"><FileExam size={17} /> Sit a full-length exam <ArrowRight size={14} /></Link>
             </div>
