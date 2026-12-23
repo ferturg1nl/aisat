@@ -1,0 +1,22 @@
+html[data-font-size="sm"] { font-size: 14px; }
+html[data-font-size="md"] { font-size: 16px; }
+html[data-font-size="lg"] { font-size: 18px; }
+html[data-font-size="xl"] { font-size: 20px; }
+
+html.a11y-dyslexic, html.a11y-dyslexic body { font-family: "OpenDyslexic", "Comic Sans MS", system-ui, sans-serif; }
+html.a11y-reduced-motion *, html.a11y-reduced-motion *::before, html.a11y-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-high-contrast body { filter: contrast(1.25); }
+html.a11y-colorblind .tag-section, html.a11y-colorblind .diff { text-decoration: underline; }
+
+@media print {
+  .sidebar, .mobile-topbar, .side-scrim, .practice-bar .back-link, .btn { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .app-shell, .app-main, main { display: block !important; }
+  .panel { border: 1px solid #999 !important; box-shadow: none !important; break-inside: avoid; }
+  a { color: #000 !important; text-decoration: none !important; }
+}

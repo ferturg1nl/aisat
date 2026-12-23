@@ -5,6 +5,9 @@ import "./styles.css";
 import App from "./App.jsx";
 import { AuthProvider } from "./lib/auth.jsx";
 import { ThemeProvider } from "./lib/theme.jsx";
+import { applyA11yPrefs } from "./lib/a11y.js";
+
+applyA11yPrefs();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
