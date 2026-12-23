@@ -24,11 +24,12 @@ function shuffle(arr) {
 export default function Vocabulary() {
   const { user } = useAuth();
   const [tick, setTick] = useState(0);
-  const [mode, setMode] = useState("flashcards");
+  const [mode, setMode] = useState("flashcards"); // flashcards | quiz | context | library
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [search, setSearch] = useState("");
   const [quizState, setQuizState] = useState(null);
+  const [contextState, setContextState] = useState(null);
 
   useEffect(() => {
     const refresh = () => setTick((v) => v + 1);
@@ -98,6 +99,24 @@ export default function Vocabulary() {
     setTick((v) => v + 1);
   }
 
+  function startContext() {
+    const pool = savedWords.length >= 4 ? savedWords : VOCAB_WORDS.slice(0, 12);
+    const word = pool[Math.floor(Math.random() * pool.length)];
+    const example = word.example || "";
+    const blanked = example.replace(new RegExp(word.word, "i"), "______");
+    const distractors = shuffle(VOCAB_WORDS.filter((w) => w.word !== word.word)).slice(0, 3);
+    const options = shuffle([word, ...distractors]);
+    setContextState({ word, blanked, example, options, chosen: null, correct: null });
+  }
+
+  function answerContext(opt) {
+    if (!contextState || contextState.chosen) return;
+    const correct = opt.word === contextState.word.word;
+    recordVocabAnswer(user.id, contextState.word.word, correct);
+    setContextState((s) => ({ ...s, chosen: opt.word, correct }));
+    setTick((v) => v + 1);
+  }
+
   return (
     <div className="page vocab-page">
       <section className="page-head">
@@ -123,6 +142,7 @@ export default function Vocabulary() {
           {[
             { key: "flashcards", label: "Flashcards" },
             { key: "quiz", label: "Quiz" },
+            { key: "context", label: "In context" },
             { key: "library", label: "Word list" },
           ].map((m) => (
             <button key={m.key} type="button" className={`filter-pill${mode === m.key ? " is-active" : ""}`} onClick={() => setMode(m.key)}>
@@ -203,6 +223,52 @@ export default function Vocabulary() {
                   <div style={{ marginTop: 16, display: "flex", gap: 8, justifyContent: "center" }}>
                     <button type="button" className="btn btn-primary btn-sm" onClick={startQuiz}>Next question <ArrowRight size={14} /></button>
                     <button type="button" className="btn btn-ghost btn-sm" onClick={() => setQuizState(null)}>End quiz</button>
+                  </div>
+                ) : null}
+              </>
+            )}
+          </div>
+        ) : null}
+
+        {mode === "context" ? (
+          <div className="panel" style={{ maxWidth: 560, margin: "0 auto", padding: 24 }}>
+            {!contextState ? (
+              <div style={{ textAlign: "center" }}>
+                <Sparkle size={28} />
+                <h3 style={{ margin: "12px 0" }}>Vocabulary in context</h3>
+                <p style={{ fontSize: 14, color: "#6b6560", marginBottom: 16 }}>Choose the word that best completes the sentence.</p>
+                <button type="button" className="btn btn-primary" onClick={startContext}>Start <ArrowRight /></button>
+              </div>
+            ) : (
+              <>
+                <span className="mono-label">FILL IN THE BLANK</span>
+                <p style={{ fontSize: 16, margin: "12px 0 16px", lineHeight: 1.5 }}>{contextState.blanked}</p>
+                <div style={{ display: "grid", gap: 8 }}>
+                  {contextState.options.map((opt) => {
+                    const chosen = contextState.chosen === opt.word;
+                    const isCorrect = opt.word === contextState.word.word;
+                    let bg = "transparent";
+                    if (contextState.chosen) {
+                      if (isCorrect) bg = "rgba(34,139,34,0.12)";
+                      else if (chosen) bg = "rgba(220,20,60,0.12)";
+                    }
+                    return (
+                      <button
+                        key={opt.word}
+                        type="button"
+                        disabled={!!contextState.chosen}
+                        onClick={() => answerContext(opt)}
+                        style={{ textAlign: "left", padding: 12, borderRadius: 10, border: "1px solid #ddd", background: bg, cursor: contextState.chosen ? "default" : "pointer", fontSize: 14 }}
+                      >
+                        {opt.word}
+                      </button>
+                    );
+                  })}
+                </div>
+                {contextState.chosen ? (
+                  <div style={{ marginTop: 16, display: "flex", gap: 8, justifyContent: "center" }}>
+                    <button type="button" className="btn btn-primary btn-sm" onClick={startContext}>Next <ArrowRight size={14} /></button>
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => setContextState(null)}>End</button>
                   </div>
                 ) : null}
               </>
