@@ -54,6 +54,20 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
     });
   }
 
+  function useFiftyFifty() {
+    if (revealed || disabled || q.type !== "mcq") return;
+    const wrong = q.options.map((_, i) => i).filter((i) => i !== q.answer && !eliminated.has(i));
+    const toEliminate = [];
+    const shuffled = wrong.sort(() => Math.random() - 0.5);
+    for (let i = 0; i < Math.min(2, shuffled.length - 1); i += 1) toEliminate.push(shuffled[i]);
+    if (!toEliminate.length) return;
+    setEliminated((prev) => {
+      const next = new Set(prev);
+      toEliminate.forEach((i) => next.add(i));
+      return next;
+    });
+  }
+
   return (
     <div className={`question-panel${passage ? " with-passage" : ""}`}>
       {passage && <Passage passage={passage} questionId={q.id} />}
@@ -127,6 +141,11 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
           </div>
         )}
 
+        {q.type === "mcq" && !revealed && !disabled ? (
+          <div style={{ marginTop: 8 }}>
+            <button type="button" className="text-btn" onClick={useFiftyFifty} aria-label="50 50 hint">50/50 hint</button>
+          </div>
+        ) : null}
         {!hasValue && q.type === "mcq" && !revealed && !hideHint ? <p className="select-hint">Choose one answer, then check it. Right-click a choice to cross it out.</p> : null}
       </div>
     </div>
