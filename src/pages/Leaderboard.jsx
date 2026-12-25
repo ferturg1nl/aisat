@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import LeaderboardRows, { isThisWeek, sortExamEntries, sortPracticeEntries } from "../components/LeaderboardRows.jsx";
 import { ArrowRight, ArrowUpRight, Asterisk, TrendUp } from "../components/Icons.jsx";
 
 export default function Leaderboard() {
+  const [searchParams] = useSearchParams();
+  const group = searchParams.get("group");
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -15,7 +17,7 @@ export default function Leaderboard() {
     let alive = true;
     setLoading(true);
     setError("");
-    fetch("/api/leaderboard")
+    fetch(group ? `/api/leaderboard?group=${encodeURIComponent(group)}` : "/api/leaderboard")
       .then((r) => {
         if (!r.ok) throw new Error("The leaderboard service did not answer.");
         return r.json();
@@ -33,7 +35,7 @@ export default function Leaderboard() {
     return () => {
       alive = false;
     };
-  }, [reloadKey]);
+  }, [reloadKey, group]);
 
   const entries = useMemo(() => (Array.isArray(data?.entries) ? data.entries : []), [data]);
 
