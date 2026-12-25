@@ -147,7 +147,7 @@ export default function Sidebar({ open = false, onClose }) {
               : "Create a free account, take the diagnostic, and unlock your estimate and study plan."}
           </p>
           <Link className="side-score-cta" to={user ? "/diagnostic" : "/signup"} onClick={onClose}>
-            {user ? "Take diagnostic" : "Create account"} <ArrowRight size={15} />
+            {user ? "Take diagnostic" : "Create account"} <ArrowRight size={14} />
           </Link>
         </div>
       )}
@@ -210,7 +210,7 @@ export default function Sidebar({ open = false, onClose }) {
         ) : (
           <div className="side-account-cta">
             <Link className="btn btn-paper btn-block btn-sm" to="/signup" onClick={onClose}>
-              Create free account <ArrowRight size={15} />
+              Create free account <ArrowRight size={14} />
             </Link>
             <Link className="side-login-link" to="/login" onClick={onClose}>I already have an account</Link>
             <p className="side-note">Independent SAT prep · Free forever</p>
