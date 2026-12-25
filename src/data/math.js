@@ -1,6 +1,3 @@
-// Original Math questions written in the digital SAT format.
-// These are not College Board questions.
-
 import { shuffleOptions } from "./shuffle.js";
 
 const mc = (n, domain, skill, difficulty, prompt, options, answer, explanation) => ({
@@ -37,6 +34,7 @@ const PSDA = "Problem-Solving & Data Analysis";
 const GEO = "Geometry & Trigonometry";
 
 const rawMathQuestions = [
+  // Algebra (18)
   mc(1, ALG, "Linear Equations in One Variable", 3,
     "If 3x + 7 = 22, what is the value of x?",
     ["3", "5", "7", "15"], 1,
@@ -106,6 +104,8 @@ const rawMathQuestions = [
     "If x/3 + x/6 = 9, what is the value of x?",
     ["9", "18", "27", "54"], 1,
     "Rewrite x/3 as 2x/6. Then 2x/6 + x/6 = 3x/6 = x/2. So x/2 = 9, which gives x = 18."),
+
+  // Advanced Math (16)
   mc(19, ADV, "Equivalent Expressions", 3,
     "Which expression is equivalent to x^2 - 49?",
     ["(x - 7)(x - 7)", "(x - 7)(x + 7)", "(x - 49)(x + 1)", "(x - 7)(x - 1)"], 1,
@@ -167,6 +167,8 @@ const rawMathQuestions = [
     "A company's monthly revenue, in dollars, is modeled by R(x) = x(40 - x), where x is the price in dollars. What is the maximum monthly revenue?",
     ["200", "400", "800", "1600"], 1,
     "The graph is a downward parabola with x-intercepts 0 and 40. The vertex is at x = 20. R(20) = 20(40 - 20) = 400."),
+
+  // Problem-Solving & Data Analysis (14)
   mc(35, PSDA, "Percentages", 3,
     "What is 20% of 150?",
     ["20", "25", "30", "35"], 2,
@@ -226,6 +228,8 @@ const rawMathQuestions = [
       "The sample cannot provide any information about all registered voters.",
     ], 0,
     "A 95% confidence interval is 52% ± 5%, or 47% to 57%. Because the interval includes values below 50%, the sample does not prove that a majority supports the measure."),
+
+  // Geometry & Trigonometry (12)
   mc(49, GEO, "Area and Volume", 3,
     "A rectangle has a length of 8 inches and a width of 5 inches. What is its area?",
     ["13 square inches", "26 square inches", "40 square inches", "80 square inches"], 2,

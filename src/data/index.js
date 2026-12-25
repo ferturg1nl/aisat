@@ -6,7 +6,6 @@ import { hellRwQuestions, hellRwPassages } from "./rw-hell.js";
 import { hellMathQuestions } from "./math-hell.js";
 import { extraMathQuestions } from "./math-extra.js";
 import { bridgeQuestions, bridgePassages } from "./bridge.js";
-import { generatedQuestions } from "./generated.js";
 import { officialQuestions, officialPassages, officialPackInfo } from "./official.js";
 
 export { rwQuestions, mathQuestions, officialQuestions, officialPackInfo };
@@ -19,7 +18,6 @@ export const questions = [
   ...hellMathQuestions,
   ...hellRwQuestions,
   ...bridgeQuestions,
-  ...generatedQuestions.map((q) => shuffleOptions(q)),
 ];
 export const rwPool = questions.filter((q) => q.section === "rw");
 export const mathPool = questions.filter((q) => q.section === "math");
