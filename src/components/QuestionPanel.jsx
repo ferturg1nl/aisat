@@ -2,6 +2,8 @@ import { useState } from "react";
 import HighlightableText from "./HighlightableText.jsx";
 import { rwPassagesById } from "../data/index.js";
 import { letterFor } from "../lib/store.js";
+import { hintFor, workedSteps } from "../lib/hints.js";
+import DesmosCalculator from "./DesmosCalculator.jsx";
 
 function Passage({ passage, questionId }) {
   const blocks = passage.text.split(/\n\n/);
@@ -31,15 +33,23 @@ function Passage({ passage, questionId }) {
   );
 }
 
-export default function QuestionPanel({ q, value, onChange, disabled = false, result = null, revealed = false, hideHint = false }) {
+export default function QuestionPanel({ q, value, onChange, disabled = false, result = null, revealed = false, hideHint = false, showTools = true }) {
   const passage = q.passageId ? rwPassagesById[q.passageId] : null;
   const hasValue = value !== null && value !== undefined && value !== "";
   const [eliminated, setEliminated] = useState(new Set());
+  const [hintLevel, setHintLevel] = useState(0);
+  const [desmosOpen, setDesmosOpen] = useState(false);
+  const [showSteps, setShowSteps] = useState(false);
+  const [stepIndex, setStepIndex] = useState(0);
 
   const qid = q?.id;
   const [lastId, setLastId] = useState(qid);
   if (qid !== lastId) {
     setEliminated(new Set());
+    setHintLevel(0);
+    setDesmosOpen(false);
+    setShowSteps(false);
+    setStepIndex(0);
     setLastId(qid);
   }
 
@@ -141,9 +151,60 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
           </div>
         )}
 
-        {q.type === "mcq" && !revealed && !disabled ? (
-          <div style={{ marginTop: 8 }}>
-            <button type="button" className="text-btn" onClick={useFiftyFifty} aria-label="50 50 hint">50/50 hint</button>
+        {!revealed && !disabled ? (
+          <div style={{ marginTop: 8, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+            {q.type === "mcq" ? (
+              <button type="button" className="text-btn" onClick={useFiftyFifty} aria-label="50 50 hint">50/50 hint</button>
+            ) : null}
+            {hintLevel < 2 ? (
+              <button
+                type="button"
+                className="text-btn"
+                onClick={() => setHintLevel((v) => Math.min(2, v + 1))}
+                aria-label="Show hint"
+              >
+                {hintLevel === 0 ? "Hint" : "More hint"}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+        {hintLevel > 0 && !revealed ? (
+          <p className="select-hint" style={{ marginTop: 6 }}>
+            {hintFor(q, hintLevel)}
+          </p>
+        ) : null}
+        {showTools && q.section === "math" ? (
+          <div style={{ marginTop: 8, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+            <button type="button" className="text-btn" onClick={() => setDesmosOpen((v) => !v)} aria-label="Toggle Desmos calculator">
+              {desmosOpen ? "Hide Desmos" : "Desmos"}
+            </button>
+            {desmosOpen ? <span className="select-hint">Graph functions, solve equations, check your work.</span> : null}
+          </div>
+        ) : null}
+        {showTools && q.section === "math" && desmosOpen ? (
+          <div style={{ marginTop: 10 }}>
+            <DesmosCalculator inline onClose={() => setDesmosOpen(false)} />
+          </div>
+        ) : null}
+        {revealed ? (
+          <div style={{ marginTop: 10 }}>
+            <button type="button" className="text-btn" onClick={() => setShowSteps((v) => !v)} aria-expanded={showSteps}>
+              {showSteps ? "Hide worked solution" : "Show worked solution"}
+            </button>
+            {showSteps ? (
+              <div style={{ marginTop: 8 }}>
+                <ol style={{ margin: 0, paddingLeft: 18 }} aria-live="polite">
+                  {workedSteps(q).slice(0, Math.max(1, stepIndex + 1)).map((step, i) => (
+                    <li key={i} style={{ marginBottom: 6 }}>{step.replace(/^Step \d+:\s*/, "")}</li>
+                  ))}
+                </ol>
+                {stepIndex < workedSteps(q).length - 1 ? (
+                  <button type="button" className="text-btn" style={{ marginTop: 6 }} onClick={() => setStepIndex((v) => v + 1)}>
+                    Next step
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         ) : null}
         {!hasValue && q.type === "mcq" && !revealed && !hideHint ? <p className="select-hint">Choose one answer, then check it. Right-click a choice to cross it out.</p> : null}

@@ -17,6 +17,11 @@ const RULES = [
   { name: "Transitions", text: "Match the transition to the relationship: contrast (however), addition (moreover), cause (therefore)." },
   { name: "Redundancy", text: "Remove words that repeat an idea already stated." },
   { name: "Nonessential clauses", text: "Set off nonessential (extra) information with commas; essential information has no commas." },
+  { name: "Dangling modifier", text: "The modified word must appear right after the introductory phrase." },
+  { name: "Parallelism", text: "Match forms in lists and comparisons: noun with noun, verb with verb." },
+  { name: "Idioms", text: "Use the standard preposition paired with the verb (depend on, responsible for)." },
+  { name: "Word choice", text: "Pick the word that fits the exact meaning and tone of the sentence." },
+  { name: "Sentence boundaries", text: "Avoid run-ons and fragments; each sentence needs a subject and a predicate." },
 ];
 
 export default function GrammarReference({ onClose }) {

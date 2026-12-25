@@ -22,7 +22,8 @@ import { daysUntil, formatTestDate, getLatestDiagnostic, getXP, levelFor } from 
 
 const NAV_HOME = [
   { to: "/", label: "Dashboard", icon: Grid, end: true },
-  { to: "/plan", label: "Study Plan", icon: Clipboard, badge: "NEW" },
+  { to: "/daily", label: "Daily Plan", icon: Clipboard, badge: "NEW" },
+  { to: "/plan", label: "Study Plan", icon: Clipboard },
   { to: "/analytics", label: "Analytics", icon: Bars },
   { to: "/settings", label: "Settings", icon: Bars },
   { to: "/leaderboard", label: "Study League", icon: Trophy },
@@ -33,7 +34,7 @@ const NAV_EXPLORE = [
   { to: "/diagnostic", label: "Diagnostic Test", icon: Target },
   { to: "/question-bank", label: "Question Bank", icon: BookOpen },
   { to: "/practice?mode=quick&count=10", label: "Learn and practice", icon: Pencil, practice: true },
-  { to: "/practice?mode=section&time=20&count=20", label: "Timed section", icon: Clock, practice: true },
+  { to: "/practice?section=rw&domain=Standard%20English%20Conventions&count=10", label: "Grammar drill", icon: BookOpen, practice: true },
   { to: "/mistakes", label: "Mistake Review", icon: BookOpen },
   { to: "/saved", label: "Saved Questions", icon: BookOpen },
   { to: "/patterns", label: "Pattern Master", icon: Target },
@@ -81,6 +82,7 @@ export default function Sidebar({ open = false, onClose }) {
 
   useEffect(() => {
     if (onClose) onClose();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, location.search]);
 
   const latest = user ? getLatestDiagnostic(user.id) : null;
