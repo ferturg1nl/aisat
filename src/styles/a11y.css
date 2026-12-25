@@ -13,6 +13,34 @@ html.a11y-reduced-motion *, html.a11y-reduced-motion *::before, html.a11y-reduce
 html.a11y-high-contrast body { filter: contrast(1.25); }
 html.a11y-colorblind .tag-section, html.a11y-colorblind .diff { text-decoration: underline; }
 
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 3px solid #8a3a46;
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10000;
+  padding: 8px 12px;
+  background: #5e1620;
+  color: #fff;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* High contrast */
+html.a11y-high-contrast body { filter: contrast(1.35); }
+html.a11y-high-contrast .panel { border: 2px solid #000; }
+
+/* Larger touch targets */
+html[data-font-size="lg"] button, html[data-font-size="xl"] button { min-height: 40px; }
+
 @media print {
   .sidebar, .mobile-topbar, .side-scrim, .practice-bar .back-link, .btn { display: none !important; }
   body { background: #fff !important; color: #000 !important; }
