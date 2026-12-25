@@ -42,7 +42,12 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
   const [showSteps, setShowSteps] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
 
+  // reset eliminated when question changes
   const qid = q?.id;
+  // use a ref-less approach: reset on id change via effect
+  // (simple: clear when q changes by keying component in parent; here we reset inline)
+  // We'll reset eliminated if the question id differs from last rendered.
+  // Use state tracked by id:
   const [lastId, setLastId] = useState(qid);
   if (qid !== lastId) {
     setEliminated(new Set());
@@ -67,6 +72,7 @@ export default function QuestionPanel({ q, value, onChange, disabled = false, re
   function useFiftyFifty() {
     if (revealed || disabled || q.type !== "mcq") return;
     const wrong = q.options.map((_, i) => i).filter((i) => i !== q.answer && !eliminated.has(i));
+    // keep at least one wrong + answer; eliminate two
     const toEliminate = [];
     const shuffled = wrong.sort(() => Math.random() - 0.5);
     for (let i = 0; i < Math.min(2, shuffled.length - 1); i += 1) toEliminate.push(shuffled[i]);

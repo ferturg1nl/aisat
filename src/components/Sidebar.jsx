@@ -82,6 +82,7 @@ export default function Sidebar({ open = false, onClose }) {
 
   useEffect(() => {
     if (onClose) onClose();
+    // Close the mobile panel after a route change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, location.search]);
 
@@ -127,7 +128,7 @@ export default function Sidebar({ open = false, onClose }) {
             </div>
           </div>
           <div className="side-score-foot">
-            <Calendar size={15} />
+            <Calendar size={18} />
             <span>{days > 0 ? `${days} days until your SAT` : days === 0 ? "Your SAT is today" : "Update your test date"}</span>
             <small>{formatTestDate(user.testDate)}</small>
           </div>
@@ -208,7 +209,7 @@ export default function Sidebar({ open = false, onClose }) {
         ) : (
           <div className="side-account-cta">
             <Link className="btn btn-paper btn-block btn-sm" to="/signup" onClick={onClose}>
-              Create free account <ArrowRight size={15} />
+              Create free account <ArrowRight size={14} />
             </Link>
             <Link className="side-login-link" to="/login" onClick={onClose}>I already have an account</Link>
             <p className="side-note">Independent SAT prep · Free forever</p>
