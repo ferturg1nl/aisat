@@ -1,49 +1,39 @@
-// Progressive hints for a question. Level 1 is a light nudge; level 2 is more specific.
-export function hintFor(q, level = 1) {
-  if (!q) return "";
-  const skill = String(q.skill || "").toLowerCase();
-  const domain = String(q.domain || "").toLowerCase();
-  const section = q.section;
-
-  const level1 = () => {
-    if (section === "math") {
-      if (domain.includes("algebra")) return "Isolate the variable step by step and check each choice by substitution.";
-      if (domain.includes("advanced")) return "Look for a structure you can factor or simplify before computing.";
-      if (domain.includes("problem")) return "Translate the words into an equation, then solve carefully.";
-      if (domain.includes("geometry")) return "Draw the figure and label known lengths and angles.";
-      return "Set up an equation from the givens, then solve and check.";
-    }
-    if (domain.includes("standard english")) return "Check subject-verb agreement and punctuation rules first.";
-    if (domain.includes("expression")) return "Focus on the logical flow and transition between ideas.";
-    if (domain.includes("craft")) return "Reread the relevant lines and note the author's purpose.";
-    if (domain.includes("information")) return "Find the sentence that directly answers the question.";
-    return "Reread the key lines and eliminate choices that do not match.";
-  };
-
-  const level2 = () => {
-    const exp = String(q.explanation || "").trim();
-    if (exp) {
-      const first = exp.split(/(?<=[.!?])\s+/)[0];
-      if (first && first.length > 10) return `Nudge: ${first}`;
-    }
-    return level1();
-  };
-
-  return level >= 2 ? level2() : level1();
-}
-
-export function workedSteps(q) {
-  if (!q) return [];
-  if (Array.isArray(q.steps) && q.steps.length) {
-    return q.steps.map((step) => String(step));
-  }
-  const exp = String(q.explanation || "").trim();
-  if (!exp) return [];
-  const sentences = exp.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
-  if (sentences.length <= 1) return [exp];
-  return sentences.map((sentence, index) => `Step ${index + 1}: ${sentence}`);
-}
-
-export function stepCount(q) {
-  return workedSteps(q).length;
-}
+Ly8gUHJvZ3Jlc3NpdmUgaGludHMgZm9yIGEgcXVlc3Rpb24uIExldmVsIDEgaXMgYSBsaWdodCBudWRn
+ZTsgbGV2ZWwgMiBpcyBtb3JlIHNwZWNpZmljLgpleHBvcnQgZnVuY3Rpb24gaGludEZvcihxLCBsZXZl
+bCA9IDEpIHsKICBpZiAoIXEpIHJldHVybiAiIjsKICBjb25zdCBza2lsbCA9IFN0cmluZyhxLnNraWxs
+IHx8ICIiKS50b0xvd2VyQ2FzZSgpOwogIGNvbnN0IGRvbWFpbiA9IFN0cmluZyhxLmRvbWFpbiB8fCAi
+IikudG9Mb3dlckNhc2UoKTsKICBjb25zdCBzZWN0aW9uID0gcS5zZWN0aW9uOwoKICBjb25zdCBsZXZl
+bDEgPSAoKSA9PiB7CiAgICBpZiAoc2VjdGlvbiA9PT0gIm1hdGgiKSB7CiAgICAgIGlmIChkb21haW4u
+aW5jbHVkZXMoImFsZ2VicmEiKSkgcmV0dXJuICJJc29sYXRlIHRoZSB2YXJpYWJsZSBzdGVwIGJ5IHN0
+ZXAgYW5kIGNoZWNrIGVhY2ggY2hvaWNlIGJ5IHN1YnN0aXR1dGlvbi4iOwogICAgICBpZiAoZG9tYWlu
+LmluY2x1ZGVzKCJhZHZhbmNlZCIpKSByZXR1cm4gIkxvb2sgZm9yIGEgc3RydWN0dXJlIHlvdSBjYW4g
+ZmFjdG9yIG9yIHNpbXBsaWZ5IGJlZm9yZSBjb21wdXRpbmcuIjsKICAgICAgaWYgKGRvbWFpbi5pbmNs
+dWRlcygicHJvYmxlbSIpKSByZXR1cm4gIlRyYW5zbGF0ZSB0aGUgd29yZHMgaW50byBhbiBlcXVhdGlv
+biwgdGhlbiBzb2x2ZSBjYXJlZnVsbHkuIjsKICAgICAgaWYgKGRvbWFpbi5pbmNsdWRlcygiZ2VvbWV0
+cnkiKSkgcmV0dXJuICJEcmF3IHRoZSBmaWd1cmUgYW5kIGxhYmVsIGtub3duIGxlbmd0aHMgYW5kIGFu
+Z2xlcy4iOwogICAgICByZXR1cm4gIlNldCB1cCBhbiBlcXVhdGlvbiBmcm9tIHRoZSBnaXZlbnMsIHRo
+ZW4gc29sdmUgYW5kIGNoZWNrLiI7CiAgICB9CiAgICAvLyBSZWFkaW5nICYgV3JpdGluZwogICAgaWYg
+KGRvbWFpbi5pbmNsdWRlcygic3RhbmRhcmQgZW5nbGlzaCIpKSByZXR1cm4gIkNoZWNrIHN1YmplY3Qt
+dmVyYiBhZ3JlZW1lbnQgYW5kIHB1bmN0dWF0aW9uIHJ1bGVzIGZpcnN0LiI7CiAgICBpZiAoZG9tYWlu
+LmluY2x1ZGVzKCJleHByZXNzaW9uIikpIHJldHVybiAiRm9jdXMgb24gdGhlIGxvZ2ljYWwgZmxvdyBh
+bmQgdHJhbnNpdGlvbiBiZXR3ZWVuIGlkZWFzLiI7CiAgICBpZiAoZG9tYWluLmluY2x1ZGVzKCJjcmFm
+dCIpKSByZXR1cm4gIlJlcmVhZCB0aGUgcmVsZXZhbnQgbGluZXMgYW5kIG5vdGUgdGhlIGF1dGhvcidz
+IHB1cnBvc2UuIjsKICAgIGlmIChkb21haW4uaW5jbHVkZXMoImluZm9ybWF0aW9uIikpIHJldHVybiAi
+RmluZCB0aGUgc2VudGVuY2UgdGhhdCBkaXJlY3RseSBhbnN3ZXJzIHRoZSBxdWVzdGlvbi4iOwogICAg
+cmV0dXJuICJSZXJlYWQgdGhlIGtleSBsaW5lcyBhbmQgZWxpbWluYXRlIGNob2ljZXMgdGhhdCBkbyBu
+b3QgbWF0Y2guIjsKICB9OwoKICBjb25zdCBsZXZlbDIgPSAoKSA9PiB7CiAgICAvLyBVc2UgdGhlIGZp
+cnN0IHNlbnRlbmNlIG9mIHRoZSBleHBsYW5hdGlvbiBhcyBhIGRlZXBlciBudWRnZS4KICAgIGNvbnN0
+IGV4cCA9IFN0cmluZyhxLmV4cGxhbmF0aW9uIHx8ICIiKS50cmltKCk7CiAgICBpZiAoZXhwKSB7CiAg
+ICAgIGNvbnN0IGZpcnN0ID0gZXhwLnNwbGl0KC8oPzw9Wy4hP10pXHMrLylbMF07CiAgICAgIGlmIChm
+aXJzdCAmJiBmaXJzdC5sZW5ndGggPiAxMCkgcmV0dXJuIGBOdWRnZTogJHtmaXJzdH1gOwogICAgfQog
+ICAgcmV0dXJuIGxldmVsMSgpOwogIH07CgogIHJldHVybiBsZXZlbCA+PSAyID8gbGV2ZWwyKCkgOiBs
+ZXZlbDEoKTsKfQoKLy8gVHVybiBhbiBleHBsYW5hdGlvbiBpbnRvIHNob3J0IHdvcmtlZCBzdGVwcyBm
+b3Igc3R1ZHkgYW5kIHJldmlldy4KZXhwb3J0IGZ1bmN0aW9uIHdvcmtlZFN0ZXBzKHEpIHsKICBpZiAo
+IXEpIHJldHVybiBbXTsKICBpZiAoQXJyYXkuaXNBcnJheShxLnN0ZXBzKSAmJiBxLnN0ZXBzLmxlbmd0
+aCkgewogICAgcmV0dXJuIHEuc3RlcHMubWFwKChzdGVwKSA9PiBTdHJpbmcoc3RlcCkpOwogIH0KICBj
+b25zdCBleHAgPSBTdHJpbmcocS5leHBsYW5hdGlvbiB8fCAiIikudHJpbSgpOwogIGlmICghZXhwKSBy
+ZXR1cm4gW107CiAgY29uc3Qgc2VudGVuY2VzID0gZXhwLnNwbGl0KC8oPzw9Wy4hP10pXHMrLykubWFw
+KChzKSA9PiBzLnRyaW0oKSkuZmlsdGVyKEJvb2xlYW4pOwogIGlmIChzZW50ZW5jZXMubGVuZ3RoIDw9
+IDEpIHJldHVybiBbZXhwXTsKICByZXR1cm4gc2VudGVuY2VzLm1hcCgoc2VudGVuY2UsIGluZGV4KSA9
+PiBgU3RlcCAke2luZGV4ICsgMX06ICR7c2VudGVuY2V9YCk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBzdGVw
+Q291bnQocSkgewogIHJldHVybiB3b3JrZWRTdGVwcyhxKS5sZW5ndGg7Cn0=
