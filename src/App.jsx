@@ -18,6 +18,7 @@ import Leaderboard from "./pages/Leaderboard.jsx";
 import Diagnostic from "./pages/Diagnostic.jsx";
 import Onboarding from "./pages/Onboarding.jsx";
 import StudyPlan from "./pages/StudyPlan.jsx";
+import DailyPlan from "./pages/DailyPlan.jsx";
 import Analytics from "./pages/Analytics.jsx";
 import Settings from "./pages/Settings.jsx";
 import { SignupPage, LoginPage } from "./pages/Account.jsx";
@@ -59,6 +60,7 @@ export default function App() {
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/diagnostic" element={<Diagnostic />} />
       <Route path="/plan" element={<StudyPlan />} />
+      <Route path="/daily" element={<DailyPlan />} />
       <Route path="/analytics" element={<Analytics />} />
       <Route path="/settings" element={<Settings />} />
       <Route path="/signup" element={<SignupPage />} />
@@ -87,6 +89,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       {menuOpen ? <button type="button" className="side-scrim" aria-label="Close menu" onClick={() => setMenuOpen(false)} /> : null}
       <div className="app-main">
@@ -99,7 +102,7 @@ export default function App() {
             {user ? "Study plan" : "Sign up"}
           </Link>
         </header>
-        <main>{routes}</main>
+        <main id="main-content" tabIndex="-1">{routes}</main>
       </div>
     </div>
   );

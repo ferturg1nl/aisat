@@ -24,6 +24,13 @@ const FORMULAS = [
   { name: "Volume cone", text: "V = (1/3)πr^2 h" },
   { name: "Sector area", text: "A = (θ/360)πr^2" },
   { name: "Arc length", text: "L = (θ/360)2πr" },
+  { name: "Area trapezoid", text: "A = (b1 + b2)h/2" },
+  { name: "Volume prism", text: "V = Bh" },
+  { name: "Slope point-slope", text: "y - y1 = m(x - x1)" },
+  { name: "Vertex quadratic", text: "x = -b/(2a)" },
+  { name: "Sum of roots", text: "r1 + r2 = -b/a" },
+  { name: "Product of roots", text: "r1 * r2 = c/a" },
+  { name: "LCM/GCD", text: "lcm(a,b) * gcd(a,b) = a*b" },
 ];
 
 export default function MathReference({ onClose }) {
