@@ -1,5 +1,11 @@
 const KEY = "redline.a11y.v1";
-const DEFAULTS = { fontSize: "md", dyslexic: false, reducedMotion: false, highContrast: false, colorBlind: false };
+const DEFAULTS = {
+  fontSize: "md",
+  dyslexic: false,
+  reducedMotion: typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false,
+  highContrast: false,
+  colorBlind: false,
+};
 
 export function getA11yPrefs() {
   try {

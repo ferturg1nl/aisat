@@ -57,6 +57,7 @@ export function recordVocabAnswer(userId, word, correct) {
   const prev = progress[word] || { saved: true, lastReviewed: null, nextReview: null, correct: 0, wrong: 0, streak: 0 };
   const now = Date.now();
   const nextStreak = correct ? (prev.streak || 0) + 1 : 0;
+  // Spaced scheduling: correct -> longer interval, wrong -> short.
   const days = correct ? Math.min(30, Math.pow(2, nextStreak)) : 1;
   progress[word] = {
     ...prev,
@@ -77,3 +78,4 @@ export function isDue(userId, word) {
   if (!state.nextReview) return true;
   return Date.now() >= state.nextReview;
 }
+

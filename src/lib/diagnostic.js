@@ -142,9 +142,11 @@ export function buildStudyPlan(latest, user) {
   if (!latest) return { weeks: [], tasks: [] };
 
   const days = user?.testDate ? Math.max(0, Math.ceil((new Date(`${user.testDate}T00:00:00`) - new Date()) / 86400000)) : 28;
-  const freq = user?.frequency || "";
-  const freqWeeks = /daily/i.test(freq) ? 6 : /5\+/i.test(freq) ? 6 : /3-4/i.test(freq) ? 4 : /1-2/i.test(freq) ? 3 : null;
-  const weeksCount = Math.min(6, Math.max(2, freqWeeks || Math.ceil(Math.max(days, 7) / 7)));
+  const freq = user?.pace || user?.frequency || "";
+  const freqWeeks = /daily/i.test(freq) ? 6 : /5/i.test(freq) ? 6 : /2-3|3-4|3/i.test(freq) ? 4 : /1-2/i.test(freq) ? 3 : null;
+  const aimGap = (user?.targetScore && user?.currentScore) ? Math.max(0, user.targetScore - user.currentScore) : 0;
+  const baseWeeks = freqWeeks || Math.ceil(Math.max(days, 7) / 7);
+  const weeksCount = Math.min(6, Math.max(2, baseWeeks + (aimGap >= 200 ? 1 : 0)));
 
   const CHALLENGE_DOMAIN = {
     "Algebra": "Algebra",
@@ -163,7 +165,8 @@ export function buildStudyPlan(latest, user) {
         accuracy: item.accuracy,
       }))
     : ranked.slice(0, 3);
-  const challengeDomain = CHALLENGE_DOMAIN[user?.challenge];
+  const challenge = user?.challenge || (Array.isArray(user?.problemAreas) ? user.problemAreas[0] : null);
+  const challengeDomain = CHALLENGE_DOMAIN[challenge];
   if (challengeDomain) {
     const dom = DOMAINS.find((d) => d.name === challengeDomain);
     if (dom && !weak.some((w) => w.name === challengeDomain)) {

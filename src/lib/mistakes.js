@@ -1,3 +1,5 @@
+// Per-account mistake log: notes and "corrected" status for missed questions.
+
 const PREFIX = "redline.user.";
 const SUFFIX = ".mistakeMeta.v1";
 
@@ -13,7 +15,9 @@ function read(key, fallback) {
 function write(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
-  } catch {}
+  } catch {
+    // Ignore blocked storage.
+  }
 }
 
 function emit() {
@@ -119,3 +123,4 @@ export function removeMistakeEntry(userId, questionId) {
   }
   return meta;
 }
+
