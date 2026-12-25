@@ -65,7 +65,9 @@ function writeDb(db) {
 
 app.get("/api/leaderboard", (req, res) => {
   const db = readDb();
-  res.json(db);
+  const group = req.query.group ? String(req.query.group) : null;
+  const entries = group ? db.entries.filter((e) => e.group === group) : db.entries;
+  res.json({ entries, updatedAt: db.updatedAt });
 });
 
 app.post("/api/leaderboard", (req, res) => {
@@ -98,6 +100,7 @@ app.post("/api/leaderboard", (req, res) => {
   const entry = {
     id: randomUUID(),
     name,
+    group: body.group ? String(body.group).slice(0, 64) : null,
     mode,
     accuracy,
     correct,
