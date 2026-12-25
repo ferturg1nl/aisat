@@ -23,6 +23,8 @@ function write(key, value) {
 function publicUser(account) {
   if (!account) return null;
   const { passwordHash, ...safe } = account;
+  if (!safe.username) safe.username = makeUsername(safe.email || "", safe.name || "");
+  if (!safe.name) safe.name = safe.username || "Student";
   return safe;
 }
 
@@ -59,6 +61,10 @@ function cleanName(value) {
   return String(value || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
 }
 
+function cleanUsername(value) {
+  return String(value || "").trim().toLowerCase().replace(/[^a-z0-9._]/g, "").slice(0, 18);
+}
+
 function cleanEmail(value) {
   return String(value || "").trim().toLowerCase().slice(0, 120);
 }
@@ -86,7 +92,6 @@ function initialUser() {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(initialUser);
 
-  // Seed a special dev account on first run so the developer can log in.
   useEffect(() => {
     (async () => {
       const accounts = getAccounts();
@@ -104,7 +109,6 @@ export function AuthProvider({ children }) {
         createdAt: new Date().toISOString(),
       };
       saveAccounts([...accounts, account]);
-      // Seed XP and a high diagnostic for the dev account.
       try {
         localStorage.setItem("redline.user.dev_aisat.xp.v1", JSON.stringify(12500));
         const result = {
@@ -133,16 +137,22 @@ export function AuthProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const signUp = useCallback(async ({ name, email, password, testDate, targetScore, currentScore, confidence, challenge, frequency, heard }) => {
+  const signUp = useCallback(async ({ name, username, email, password, testDate, targetScore, currentScore, confidence, challenge, problemAreas, mathLevel, rwLevel, previousSatType, previousSatScore, frequency, pace, heard }) => {
     const clean = cleanName(name);
+    const cleanUser = cleanUsername(username);
     const safeEmail = cleanEmail(email);
     const pass = String(password || "");
     const date = String(testDate || "").trim();
     const target = targetScore ? Math.round(Number(targetScore)) : null;
     const current = currentScore ? Math.round(Number(currentScore)) : null;
+    const prevScore = previousSatScore ? Math.round(Number(previousSatScore)) : null;
     const conf = confidence ? String(confidence) : null;
+    const areas = Array.isArray(problemAreas) ? problemAreas.filter(Boolean).map((x) => String(x)) : (problemAreas ? [String(problemAreas)] : []);
+    const paceValue = pace ? String(pace) : (frequency ? String(frequency) : null);
 
-    if (clean.length < 2) return { ok: false, error: "Enter your name (at least 2 characters)." };
+    if (clean && clean.length < 2) return { ok: false, error: "Name must be at least 2 characters if you enter one." };
+    if (cleanUser.length < 3) return { ok: false, error: "Choose a public username (at least 3 characters)." };
+    if (!/^[a-z0-9._]+$/.test(cleanUser)) return { ok: false, error: "Username can use letters, numbers, dots and underscores only." };
     if (!isEmail(safeEmail)) return { ok: false, error: "Enter a valid email address." };
     if (pass.length < 6) return { ok: false, error: "Use a password with at least 6 characters." };
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(new Date(`${date}T00:00:00`).getTime())) {
@@ -153,27 +163,44 @@ export function AuthProvider({ children }) {
     if (new Date(`${date}T00:00:00`) < today) {
       return { ok: false, error: "Choose a test date that is today or later." };
     }
-    if (target !== null && Number.isFinite(target) && (target < 400 || target > 1600)) {
-      return { ok: false, error: "Target score must be between 400 and 1600." };
+    if (target === null || !Number.isFinite(target) || target < 400 || target > 1600) {
+      return { ok: false, error: "Enter your target (aim) score between 400 and 1600." };
     }
+    if (!mathLevel) return { ok: false, error: "Rate your Math knowledge." };
+    if (!rwLevel) return { ok: false, error: "Rate your Reading & Writing knowledge." };
+    if (areas.length === 0) return { ok: false, error: "Pick at least one problem area." };
+    if (!previousSatType) return { ok: false, error: "Tell us about your previous SAT (official, practice, or none)." };
+    if ((previousSatType === "official" || previousSatType === "practice") && prevScore !== null && (!Number.isFinite(prevScore) || prevScore < 400 || prevScore > 1600)) {
+      return { ok: false, error: "Previous SAT score must be between 400 and 1600." };
+    }
+    if (!paceValue) return { ok: false, error: "Choose your study pace." };
 
     const accounts = getAccounts();
     if (accounts.some((item) => item.email === safeEmail)) {
       return { ok: false, error: "An account already exists for this email. Log in instead." };
     }
+    if (accounts.some((item) => String(item.username || "").toLowerCase() === cleanUser)) {
+      return { ok: false, error: "That username is taken. Pick another one." };
+    }
 
     const account = {
       id: `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
-      name: clean,
-      username: makeUsername(safeEmail, clean),
+      name: clean || cleanUser,
+      username: cleanUser,
       email: safeEmail,
       passwordHash: await hashPassword(pass),
       testDate: date,
-      targetScore: target && Number.isFinite(target) ? target : null,
-      currentScore: current && Number.isFinite(current) ? current : null,
+      targetScore: target,
+      currentScore: current && Number.isFinite(current) ? current : (prevScore && Number.isFinite(prevScore) ? prevScore : null),
       confidence: conf,
-      challenge: challenge ? String(challenge) : null,
-      frequency: frequency ? String(frequency) : null,
+      challenge: areas[0] || (challenge ? String(challenge) : null),
+      problemAreas: areas,
+      mathLevel: String(mathLevel),
+      rwLevel: String(rwLevel),
+      previousSatType: String(previousSatType),
+      previousSatScore: prevScore && Number.isFinite(prevScore) ? prevScore : null,
+      pace: paceValue,
+      frequency: paceValue,
       heard: heard ? String(heard).trim().slice(0, 120) : null,
       createdAt: new Date().toISOString(),
     };
@@ -218,11 +245,6 @@ export function AuthProvider({ children }) {
     if (index < 0) return { ok: false, error: "Account not found." };
     const current = accounts[index];
     const next = { ...current };
-    if (patch.name !== undefined) {
-      const clean = cleanName(patch.name);
-      if (clean.length < 2) return { ok: false, error: "Enter your name (at least 2 characters)." };
-      next.name = clean;
-    }
     if (patch.testDate !== undefined) {
       const date = String(patch.testDate || "").trim();
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { ok: false, error: "Choose a valid test date." };
@@ -242,6 +264,18 @@ export function AuthProvider({ children }) {
     if (patch.confidence !== undefined) next.confidence = patch.confidence ? String(patch.confidence) : null;
     if (patch.challenge !== undefined) next.challenge = patch.challenge ? String(patch.challenge) : null;
     if (patch.frequency !== undefined) next.frequency = patch.frequency ? String(patch.frequency) : null;
+    if (patch.pace !== undefined) { next.pace = patch.pace ? String(patch.pace) : null; if (patch.pace) next.frequency = String(patch.pace); }
+    if (patch.problemAreas !== undefined) next.problemAreas = Array.isArray(patch.problemAreas) ? patch.problemAreas.filter(Boolean).map((x) => String(x)) : (patch.problemAreas ? [String(patch.problemAreas)] : null);
+    if (patch.mathLevel !== undefined) next.mathLevel = patch.mathLevel ? String(patch.mathLevel) : null;
+    if (patch.rwLevel !== undefined) next.rwLevel = patch.rwLevel ? String(patch.rwLevel) : null;
+    if (patch.previousSatType !== undefined) next.previousSatType = patch.previousSatType ? String(patch.previousSatType) : null;
+    if (patch.previousSatScore !== undefined) { const v = patch.previousSatScore === "" || patch.previousSatScore === null ? null : Math.round(Number(patch.previousSatScore)); next.previousSatScore = v && Number.isFinite(v) ? v : null; }
+    if (patch.username !== undefined) { const u = cleanUsername(patch.username); if (u.length < 3) return { ok: false, error: "Username must be at least 3 characters." }; next.username = u; }
+    if (patch.name !== undefined) {
+      const clean = cleanName(patch.name);
+      if (clean && clean.length < 2) return { ok: false, error: "Enter your name (at least 2 characters)." };
+      if (clean) next.name = clean;
+    }
     if (patch.heard !== undefined) next.heard = patch.heard ? String(patch.heard).trim().slice(0, 120) : null;
     accounts[index] = next;
     saveAccounts(accounts);
