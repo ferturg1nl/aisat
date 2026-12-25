@@ -9,7 +9,6 @@ import { getAttempts } from "../lib/store.js";
 import { DOMAINS, SECTION_LABELS, SECTION_SHORT } from "../data/index.js";
 import {
   ensureMistakeEntries,
-  getMistakeEntry,
   getMistakeMeta,
   isMistakeDue,
   markMistakeCorrected,
@@ -165,8 +164,8 @@ export default function Mistakes() {
                   <div className="bank-q-num">{row.meta.corrected ? "✓" : "!"}</div>
                   <div className="bank-q-main">
                     <div className="bank-q-tags">
-                      <span className={`tag tag-section tag-${q.section}`}>{SECTION_SHORT[q.section]}</span>
-                      <span>{q.domain}</span>
+                      <span className={`psycho-chip ${q.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{SECTION_SHORT[q.section]}</span>
+                      <span className="psycho-chip chip-neutral chip-topic">{q.domain}</span>
                       <i aria-hidden="true" />
                       <span>{q.skill}</span>
                       <span className={`diff diff-${q.difficulty}`}>{q.difficulty}</span>
