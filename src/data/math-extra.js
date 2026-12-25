@@ -1,3 +1,5 @@
+// Extra original Math questions. Generated in families so every answer is
+// computed, then shuffled with the same deterministic helper as the core bank.
 import { shuffleOptions } from "./shuffle.js";
 
 const ALG = "Algebra";
