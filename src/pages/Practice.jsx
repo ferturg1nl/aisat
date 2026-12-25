@@ -32,6 +32,7 @@ import {
   recordAttempts,
   setName,
   toggleBookmark,
+  getAttempts,
 } from "../lib/store.js";
 
 function spreadPick(pool, count) {
@@ -45,20 +46,36 @@ function spreadPick(pool, count) {
 }
 
 function getWeakDomains() {
+  const out = new Set();
   try {
-    const attempts = JSON.parse(localStorage.getItem("redline.attempts.v1") || "{}");
+    const attempts = getAttempts();
     const byDomain = {};
     for (const [id, a] of Object.entries(attempts)) {
+      const q = questionById[id];
+      if (!q) continue;
+      const d = q.domain;
+      if (!byDomain[d]) byDomain[d] = { correct: 0, total: 0 };
+      byDomain[d].total += 1;
+      if (a.status === "correct") byDomain[d].correct += 1;
     }
-    const diagRaw = localStorage.getItem("redline.user." + (JSON.parse(localStorage.getItem("redline.session.v1") || "null")) + ".diagnostics.v1");
+    Object.entries(byDomain)
+      .filter(([, v]) => v.total >= 3)
+      .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)
+      .slice(0, 3)
+      .map(([d]) => d)
+      .forEach((d) => out.add(d));
+  } catch {}
+  try {
+    const sid = JSON.parse(localStorage.getItem("redline.session.v1") || "null");
+    const diagRaw = sid ? localStorage.getItem(`redline.user.${sid}.diagnostics.v1`) : null;
     if (diagRaw) {
       const list = JSON.parse(diagRaw);
       if (Array.isArray(list) && list[0]?.weakDomains) {
-        return list[0].weakDomains.map((d) => d.name);
+        list[0].weakDomains.map((d) => d.name).forEach((d) => out.add(d));
       }
     }
   } catch {}
-  return [];
+  return Array.from(out);
 }
 
 function adaptiveDifficulty() {
@@ -125,6 +142,7 @@ function buildSession(params) {
   const mathPicks = spreadPick(mathCandidates, count - rwPicks.length);
   mathPicks.forEach((q) => picked.add(q.id));
 
+  // If one section runs short, fill the gap from the other section.
   let missing = count - rwPicks.length - mathPicks.length;
   if (missing > 0) {
     const extra = spreadPick(rwCandidates.filter((q) => !picked.has(q.id)), missing);
@@ -211,6 +229,7 @@ function PracticeSession({ sessionKey }) {
       });
     }, 1000);
     return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isTimed, finished]);
 
   const result = useMemo(() => {
@@ -482,8 +501,8 @@ function PracticeSession({ sessionKey }) {
                       <div className="review-card-head">
                         <span className="review-num">Q{String(item.number).padStart(2, "0")}</span>
                         <div className="review-tags">
-                          <span className={`tag tag-section tag-${item.q.section}`}>{SECTION_SHORT[item.q.section]}</span>
-                          <span>{item.q.domain}</span>
+                          <span className={`psycho-chip ${item.q.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{SECTION_SHORT[item.q.section]}</span>
+                          <span className="psycho-chip chip-neutral chip-topic">{item.q.domain}</span>
                           <span className={`status-pill status-${item.status}`}>
                             {item.status === "correct" ? <Check size={13} /> : item.status === "incorrect" ? <Close size={13} /> : null}
                             {item.status === "correct" ? "Correct" : item.status === "incorrect" ? "Incorrect" : "Skipped"}
@@ -529,8 +548,8 @@ function PracticeSession({ sessionKey }) {
             <strong>{String(index + 1).padStart(2, "0")}<i> / {String(total).padStart(2, "0")}</i></strong>
           </div>
           <div className="practice-tags">
-            <span className={`tag tag-section tag-${q.section}`}>{SECTION_SHORT[q.section]}</span>
-            <span>{q.domain}</span>
+            <span className={`psycho-chip ${q.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{SECTION_SHORT[q.section]}</span>
+            <span className="psycho-chip chip-neutral chip-topic">{q.domain}</span>
             <i aria-hidden="true" />
             <span>{q.skill}</span>
             <span className={`diff diff-${q.difficulty}`}>{DIFFICULTY_LABELS[q.difficulty]}</span>
@@ -570,6 +589,7 @@ function PracticeSession({ sessionKey }) {
             disabled={isChecked}
             revealed={isChecked}
             result={isChecked ? (correctNow ? "correct" : "incorrect") : null}
+            showTools={false}
           />
           {desmosOpen ? <DesmosCalculator inline onClose={() => setDesmosOpen(false)} /> : null}
           {referenceOpen ? <MathReference onClose={() => setReferenceOpen(false)} /> : null}
