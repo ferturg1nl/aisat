@@ -82,6 +82,7 @@ const EI = "Expression of Ideas";
 const SEC = "Standard English Conventions";
 
 const rawRwQuestions = [
+  // Passage I — urban heat
   q(1, II, "Central Ideas and Details", 3, "p1",
     "Which choice best states the main idea of the text?",
     [
@@ -118,6 +119,8 @@ const rawRwQuestions = [
       "It presents a scientific debate and then takes the side of the critics.",
     ], 0,
     "The first half explains urban heat and reflective roofs' limits. The second half introduces the new coating and its measured result."),
+
+  // Passage II — Black newspapers
   q(5, II, "Central Ideas and Details", 5, "p2",
     "Which choice best states the main idea of the text?",
     [
@@ -154,6 +157,8 @@ const rawRwQuestions = [
       "were written by the same editors who ran the newspapers.",
     ], 0,
     "The text says historians \"more recently\" turned to newspapers, which adds the public, persuasive side of the migration."),
+
+  // Passage III — lighthouse
   q(9, CS, "Words in Context", 5, "p3",
     "As used in the text, \"reaching for his phrases as a man reaches for a rail in the dark\" mainly emphasizes the narrator's",
     [
@@ -190,6 +195,8 @@ const rawRwQuestions = [
       "The narrator resents having to take over her father's old job.",
     ], 0,
     "The repeated entry at first seems empty to the narrator. After the storm, she understands the care behind \"All well.\""),
+
+  // Passage IV — choice paradox
   q(13, II, "Central Ideas and Details", 5, "p4",
     "Which choice best states the main idea of the text?",
     [
@@ -226,6 +233,8 @@ const rawRwQuestions = [
       "make less noticeable.",
     ], 0,
     "Shoppers facing many jams stopped more but bought less. \"Paralyze\" means the options blocked a decision."),
+
+  // Passage V — ice cores
   q(17, II, "Central Ideas and Details", 3, "p5",
     "What creates the air samples that scientists study in ice cores?",
     [
@@ -262,6 +271,8 @@ const rawRwQuestions = [
       "It describes the chemical makeup of methane.",
     ], 0,
     "\"Even so\" signals a turn from limitation to value: the cores still establish a close link between gases and temperature."),
+
+  // Passage VI — congestion pricing, cross-text
   q(21, CS, "Cross-Text Connections", 5, "p6",
     "Both authors would most likely agree that",
     [
@@ -298,6 +309,8 @@ const rawRwQuestions = [
       "prove that all drivers will eventually stop paying the charge.",
     ], 0,
     "The phrase separates the short-term burden from the long-term gain once transit improves."),
+
+  // Passage VII — piano
   q(25, CS, "Words in Context", 3, "p7",
     "As used in the text, \"coaxing\" most nearly means",
     [
@@ -334,6 +347,8 @@ const rawRwQuestions = [
       "Mrs. Alder's decision to move to a new house.",
     ], 0,
     "The notes belong \"neither to the past nor to the present.\" She is aware that grief and time have changed what the piano can mean."),
+
+  // Passage VIII — birdsong
   q(29, II, "Central Ideas and Details", 5, "p8",
     "Which choice best states the main idea of the text?",
     [
@@ -370,6 +385,8 @@ const rawRwQuestions = [
       "reward.",
     ], 0,
     "The \"cost\" is a possible downside of the flexible pitch shift: it may make the singer less attractive."),
+
+  // Passage IX — shipping container
   q(33, II, "Central Ideas and Details", 5, "p9",
     "Which choice best states the main idea of the text?",
     [
@@ -406,6 +423,8 @@ const rawRwQuestions = [
       "argue that old trade routes were more valuable than new ones.",
     ], 0,
     "\"Did not merely speed up\" signals a contrast: the container changed what trade was possible, not just how fast it moved."),
+
+  // Passage X — Zeigarnik
   q(37, II, "Central Ideas and Details", 5, "p10",
     "Which choice best states the main idea of the text?",
     [
@@ -442,6 +461,8 @@ const rawRwQuestions = [
       "must be finished by someone else.",
     ], 0,
     "\"Nagging\" suggests an unfinished goal repeatedly pulls attention back to itself."),
+
+  // Passage XI — mycorrhizal networks
   q(41, II, "Central Ideas and Details", 5, "p11",
     "Which choice best states the main idea of the text?",
     [
@@ -478,6 +499,8 @@ const rawRwQuestions = [
       "a comparison between two kinds of fungi.",
     ], 0,
     "The semicolon sets two ideas side by side: the network is real, but its messages are uncertain."),
+
+  // Passage XII — libraries, cross-text
   q(45, CS, "Cross-Text Connections", 5, "p12",
     "The two authors disagree mainly about",
     [
@@ -514,6 +537,8 @@ const rawRwQuestions = [
       "argue that quiet alcoves should be removed.",
     ], 0,
     "Author A says a noisy, mixed hall is \"not a failure of design; it is the point\" — a direct defense of shared space."),
+
+  // Standalone — Words in Context
   q(49, CS, "Words in Context", 5, null,
     "The committee's report was notably ______: it offered dozens of recommendations but almost no evidence to support them.",
     ["cursory", "exhaustive", "candid", "meticulous"], 0,
@@ -530,6 +555,8 @@ const rawRwQuestions = [
     "The mayor's promise to cut wait times was met with ______ applause; many in the audience doubted the plan was possible.",
     ["tepid", "raucous", "unanimous", "effusive"], 0,
     "\"Tepid\" means lukewarm or unenthusiastic. The doubt in the audience explains the weak applause."),
+
+  // Standalone — Boundaries
   q(53, SEC, "Boundaries", 3, null,
     "The museum's new wing ______ opens to the public on Friday, will feature works by local artists.",
     ["which", "who", "whose", "it"], 0,
@@ -550,6 +577,8 @@ const rawRwQuestions = [
     "The novel's structure is unusual: each chapter ______ told from a different character's perspective, and none of the narrators knows the full story.",
     ["is", "are", "were", "have been"], 0,
     "The subject of the clause is \"each chapter,\" which is singular. The present tense also matches \"knows\" in the second clause."),
+
+  // Standalone — Transitions
   q(58, EI, "Transitions", 3, null,
     "The city planted thousands of trees along its hottest streets. ______ summer surface temperatures on those blocks dropped by several degrees.",
     ["As a result,", "By contrast,", "For example,", "Nevertheless,"], 0,
@@ -566,6 +595,8 @@ const rawRwQuestions = [
     "The recipe looks simple. ______ the timing is delicate, and a single extra minute can turn the custard grainy.",
     ["Still,", "Likewise,", "In short,", "Indeed,"], 0,
     "The second sentence qualifies the first: it looks simple, but it is delicate. \"Still\" means nevertheless."),
+
+  // Standalone — Rhetorical Synthesis
   q(62, EI, "Rhetorical Synthesis", 5, null,
     "While researching the painter Clara Peeters, a student takes these notes: (1) Peeters was active in Antwerp in the early 1600s. (2) She often painted her own reflection in the shiny objects on her tables. (3) These reflections are easy to miss at first glance. The student wants to emphasize how Peeters included herself in her still lifes. Which choice best accomplishes this goal?",
     [
@@ -593,6 +624,8 @@ const rawRwQuestions = [
       "In 2022, the city introduced an annual pass.",
     ], 0,
     "The correct choice gives both the policy and its measured result. The others leave out one of those elements."),
+
+  // Standalone — Form, Structure, and Sense
   q(65, SEC, "Form, Structure, and Sense", 3, null,
     "The company's policy, ______ in 1998, has not been updated since.",
     ["written", "writing", "was written", "which wrote"], 0,
