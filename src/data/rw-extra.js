@@ -1,3 +1,5 @@
+// Extra original Reading & Writing questions written in the digital SAT format.
+// These are not College Board questions.
 import { shuffleOptions } from "./shuffle.js";
 
 export const extraRwPassages = {
@@ -15,7 +17,11 @@ export const extraRwPassages = {
   },
   p16: {
     label: "Passage XVI",
-    text: `Text A\nPlanting a million trees sounds like a climate policy. It is really a gardening project with a deadline. A sapling in a city lot needs watering, pruning, and protection for years before it shades a street or absorbs much carbon. Cities that count only the trees they plant are measuring promises, not progress.\n\nText B\nTree-planting campaigns can still be useful, even if some seedlings die. They build public support and direct attention to neighborhoods with the least shade. The mistake is to treat the ceremony as the end of the work. A campaign should be judged by the canopy that survives a decade later.`,
+    text: `Text A
+Planting a million trees sounds like a climate policy. It is really a gardening project with a deadline. A sapling in a city lot needs watering, pruning, and protection for years before it shades a street or absorbs much carbon. Cities that count only the trees they plant are measuring promises, not progress.
+
+Text B
+Tree-planting campaigns can still be useful, even if some seedlings die. They build public support and direct attention to neighborhoods with the least shade. The mistake is to treat the ceremony as the end of the work. A campaign should be judged by the canopy that survives a decade later.`,
   },
   p17: {
     label: "Passage XVII",
@@ -63,6 +69,7 @@ const q = (n, domain, skill, difficulty, passageId, prompt, options, answer, exp
 });
 
 const rawRwQuestions = [
+  // Passage XIII — coral gardening
   q(67, II, "Central Ideas and Details", 3, "p13",
     "Which choice best states the main idea of the text?",
     [
@@ -99,6 +106,8 @@ const rawRwQuestions = [
       "Nevertheless,",
     ], 0,
     "The new practice is a result of the study's finding. \"As a result\" shows that cause-and-effect link."),
+
+  // Passage XIV — Perkin and mauveine
   q(71, II, "Central Ideas and Details", 3, "p14",
     "Which choice best states the main idea of the text?",
     [
@@ -135,6 +144,8 @@ const rawRwQuestions = [
       "whose",
     ], 0,
     "\"That\" introduces a relative clause that defines the dye: the dye that Perkin made from the sludge."),
+
+  // Passage XV — grandmother's clock
   q(75, II, "Central Ideas and Details", 5, "p15",
     "Which choice best states the main idea of the text?",
     [
@@ -171,6 +182,8 @@ const rawRwQuestions = [
       "prove that the clock will be damaged by the flood.",
     ], 0,
     "Because the clock does not work, winding it cannot be about knowing the time. The action matters for what the object represents."),
+
+  // Passage XVI — planting trees
   q(79, CS, "Cross-Text Connections", 5, "p16",
     "Both texts would most likely agree that",
     [
@@ -207,6 +220,8 @@ const rawRwQuestions = [
       "For example,",
     ], 0,
     "The second sentence contrasts the easy ceremony with the harder work that follows. \"However\" signals that contrast."),
+
+  // Passage XVII — butterfly structural color
   q(83, II, "Central Ideas and Details", 3, "p17",
     "Which choice best states the main idea of the text?",
     [
@@ -243,6 +258,8 @@ const rawRwQuestions = [
       "to reflect",
     ], 0,
     "The relative pronoun \"that\" refers to \"paints,\" a plural subject. The verb must be the plural form \"reflect.\""),
+
+  // Passage XVIII — repair cafés
   q(87, II, "Central Ideas and Details", 5, "p18",
     "Which choice best states the main idea of the text?",
     [
@@ -279,6 +296,8 @@ const rawRwQuestions = [
       "Volunteers at repair cafés mend items that owners would otherwise replace.",
     ], 0,
     "The first option captures both the limitation and the broader behavioral effect, which is the student's point."),
+
+  // Passage XIX — spacing effect
   q(91, II, "Central Ideas and Details", 3, "p19",
     "Which choice best states the main idea of the text?",
     [
@@ -315,6 +334,8 @@ const rawRwQuestions = [
       "was less",
     ], 0,
     "\"Students\" is plural, so the verb must be \"are.\" \"Less likely\" is correct for probability; \"fewer\" is used with countable nouns."),
+
+  // Passage XX — stethoscope
   q(95, II, "Central Ideas and Details", 5, "p20",
     "Which choice best states the main idea of the text?",
     [
@@ -351,6 +372,8 @@ const rawRwQuestions = [
       "In addition,",
     ], 0,
     "The second sentence contrasts with the slow acceptance described in the first. \"Nonetheless\" signals that contrast."),
+
+  // Passage XXI — dark sky lighting
   q(99, II, "Central Ideas and Details", 5, "p21",
     "Which choice best states the main idea of the text?",
     [
@@ -387,6 +410,8 @@ const rawRwQuestions = [
       "which adopted",
     ], 0,
     "\"Adopted in 1958\" is a participial phrase that correctly modifies \"ordinance.\" Adding \"was\" would create a second main verb."),
+
+  // Passage XXII — language revitalization
   q(103, II, "Central Ideas and Details", 5, "p22",
     "Which choice best states the main idea of the text?",
     [
