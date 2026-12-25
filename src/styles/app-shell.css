@@ -13,7 +13,10 @@
   min-height: 100vh;
   min-width: 0;
   margin-left: 276px;
-  background: var(--porcelain);
+  background:
+    radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--wine) 18%, transparent) 0%, transparent 58%),
+    radial-gradient(100% 80% at 0% 100%, color-mix(in srgb, var(--wine-deep) 12%, transparent) 0%, transparent 52%),
+    linear-gradient(180deg, color-mix(in srgb, var(--porcelain) 92%, var(--wine) 8%) 0%, var(--porcelain) 100%);
 }
 
 .app-shell main {

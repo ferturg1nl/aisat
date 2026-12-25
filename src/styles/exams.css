@@ -216,6 +216,7 @@
   color: var(--red);
 }
 
+/* Exam anatomy */
 .exam-anatomy {
   padding: clamp(62px, 7.5vw, 102px) 0;
   background: var(--ink);
@@ -383,6 +384,7 @@
   font-weight: 500;
 }
 
+/* Before you start */
 .exam-prep {
   padding: clamp(58px, 7vw, 92px) 0 clamp(54px, 6vw, 76px);
   background: var(--paper-2);

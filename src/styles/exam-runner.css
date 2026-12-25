@@ -28,6 +28,7 @@
   color: var(--muted);
 }
 
+/* Intro */
 .exam-intro-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(330px, 0.75fr);
@@ -294,6 +295,7 @@
   margin-top: 2px;
 }
 
+/* Runner */
 .runner-bar {
   position: sticky;
   top: 0;
@@ -729,6 +731,7 @@
   color: var(--ink);
 }
 
+/* Routing interlude */
 .exam-interlude {
   background: var(--red);
 }
@@ -830,6 +833,7 @@
   line-height: 1.65;
 }
 
+/* Break */
 .break-screen {
   position: relative;
   min-height: 100vh;
