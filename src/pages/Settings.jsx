@@ -11,6 +11,8 @@ export default function Settings() {
   const [status, setStatus] = useState("");
   const fileRef = useRef(null);
   const [prefs, setPrefs] = useState(getA11yPrefs());
+  const [syncCode, setSyncCode] = useState("");
+  const [restoreCode, setRestoreCode] = useState("");
   function updatePref(key, value) {
     setA11yPref(key, value);
     setPrefs(getA11yPrefs());
@@ -61,6 +63,32 @@ export default function Settings() {
     window.print();
   }
 
+  function handleCopySyncCode() {
+    try {
+      const data = exportAccountData(user.id);
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+      setSyncCode(code);
+      navigator.clipboard?.writeText(code).catch(() => {});
+      setStatus("Sync code copied. Paste it on your other device.");
+    } catch {
+      setStatus("Could not create a sync code.");
+    }
+  }
+
+  function handleRestoreCode() {
+    try {
+      const text = restoreCode.trim();
+      if (!text) return;
+      const json = decodeURIComponent(escape(atob(text)));
+      const payload = JSON.parse(json);
+      importAccountData(payload);
+      setStatus("Progress restored. Refreshing…");
+      setTimeout(() => window.location.reload(), 600);
+    } catch {
+      setStatus("That sync code is not valid.");
+    }
+  }
+
   return (
     <div className="page settings-page">
       <section className="page-head">
@@ -83,6 +111,14 @@ export default function Settings() {
           <p style={{ fontSize: 14 }}>Upload a backup file to restore your progress on this device.</p>
           <input ref={fileRef} type="file" accept="application/json" onChange={handleImport} style={{ display: "none" }} />
           <button type="button" className="btn btn-outline" onClick={() => fileRef.current?.click()}>Choose backup file <ArrowRight size={14} /></button>
+        </div>
+        <div className="panel" style={{ padding: 20, marginBottom: 16 }}>
+          <h2 style={{ marginTop: 0 }}>Sync across devices</h2>
+          <p style={{ fontSize: 14 }}>Create a code on this device, then paste it on another device to restore your progress.</p>
+          <button type="button" className="btn btn-primary" onClick={handleCopySyncCode}>Copy sync code</button>
+          {syncCode ? <textarea readOnly value={syncCode} style={{ width: "100%", marginTop: 10, minHeight: 80, fontFamily: "monospace", fontSize: 12 }} /> : null}
+          <textarea value={restoreCode} onChange={(e) => setRestoreCode(e.target.value)} placeholder="Paste sync code here" style={{ width: "100%", marginTop: 10, minHeight: 80, fontFamily: "monospace", fontSize: 12 }} />
+          <button type="button" className="btn btn-outline" onClick={handleRestoreCode} style={{ marginTop: 8 }}>Restore from code</button>
         </div>
         <div className="panel" style={{ padding: 20, marginBottom: 16 }}>
           <h2 style={{ marginTop: 0 }}>Accessibility</h2>

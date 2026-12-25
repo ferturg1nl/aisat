@@ -191,6 +191,7 @@ export default function Home() {
     });
   }
 
+  // Daily question of the day.
   let qotd = user ? getQotd(user.id) : null;
   if (user && !isQotdFresh(user.id)) {
     const dayNum = Math.floor(Date.now() / 86400000);
@@ -375,18 +376,36 @@ export default function Home() {
                     <span className="mono-label">WEAKEST DOMAINS</span>
                     {latest.weakDomains.map((row) => (
                       <Link key={row.name} to={`/question-bank?domain=${encodeURIComponent(row.name)}`}>
-                        <span>{row.name}</span>
+                        <span className={`psycho-chip ${row.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{row.name}</span>
                         <b>{row.accuracy}%</b>
                       </Link>
                     ))}
                   </div>
+                  <Link className="btn btn-outline btn-block btn-sm" to="/analytics">
+                    Open analytics <ArrowRight size={15} />
+                  </Link>
                 </>
               ) : (
-                <div className="dash-empty-aside">
-                  <p>No baseline yet. Take the diagnostic to see your estimate here.</p>
-                  <Link className="btn btn-primary btn-block btn-sm" to="/diagnostic">Take diagnostic <ArrowRight size={14} /></Link>
+                <div className="dash-score-empty">
+                  <p>Your estimated score, range, and weakest domains appear here after the diagnostic.</p>
+                  <Link className="btn btn-primary btn-block btn-sm" to="/diagnostic">
+                    Take diagnostic <ArrowRight size={15} />
+                  </Link>
                 </div>
               )}
+            </div>
+
+            <div className="panel dash-quick">
+              <div className="dash-panel-head">
+                <div>
+                  <span className="mono-label">QUICK PRACTICE</span>
+                  <h3>Keep moving</h3>
+                </div>
+              </div>
+              <Link to="/practice?mode=quick&count=10"><PencilIcon /> 10-question mixed set <ArrowRight size={14} /></Link>
+              <Link to="/practice?mode=weak&count=10&adaptive=1">Weak-skill drill (adaptive) <ArrowRight size={14} /></Link>
+              <Link to="/question-bank"><BookOpen size={17} /> Open the {TOTAL_QUESTIONS}-question bank <ArrowRight size={14} /></Link>
+              <Link to="/exams"><FileExam size={17} /> Sit a full-length exam <ArrowRight size={14} /></Link>
             </div>
 
             <div className="panel dash-score-card">
@@ -407,14 +426,6 @@ export default function Home() {
                 <p style={{ fontSize: 13, margin: "6px 0 10px" }}>A harder challenge. Try a 5-question hard set.</p>
                 <Link className="btn btn-outline btn-block btn-sm" to="/practice?difficulty=9&count=5">Try hard set <ArrowRight size={14} /></Link>
               </div>
-            </div>
-
-            <div className="panel dash-shortcuts">
-              <span className="mono-label">QUICK ACTIONS</span>
-              <Link to="/practice?mode=quick&count=10"><PencilIcon /> 10-question mixed set <ArrowRight size={14} /></Link>
-              <Link to="/practice?mode=weak&count=10">Weak-skill drill <ArrowRight size={14} /></Link>
-              <Link to="/question-bank"><BookOpen size={17} /> Open the {TOTAL_QUESTIONS}-question bank <ArrowRight size={14} /></Link>
-              <Link to="/exams"><FileExam size={17} /> Sit a full-length exam <ArrowRight size={14} /></Link>
             </div>
           </aside>
         </div>
