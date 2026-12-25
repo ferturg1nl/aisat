@@ -476,68 +476,49 @@
   }
 
   .hero-visual {
+    min-height: 390px;
     max-width: 100%;
-    padding-right: 7px;
+    padding: 0;
   }
 
-  .hero-poster {
-    padding: 18px 18px 0;
-    box-shadow: 9px 9px 0 var(--ink);
+  .hero-ring {
+    width: min(330px, 88%);
+  }
+
+  .study-card {
+    width: min(100%, 340px);
+    padding: 22px 20px 20px;
     transform: none;
   }
 
-  .poster-copy {
-    margin-top: 88px;
-    font-size: clamp(2.2rem, 9vw, 2.9rem);
+  .study-card-number {
+    font-size: 5.4rem;
   }
 
-  .poster-star {
-    top: 42px;
-    right: 8px;
+  .hero-seal {
+    right: 0;
+    bottom: -8px;
+    width: 92px;
+    height: 92px;
   }
 
-  .poster-star svg {
-    width: 106px;
-    height: 106px;
-  }
-
-  .poster-link {
-    margin: 0 -18px;
-    padding: 15px 18px;
-  }
-
-  .hero-sticker {
-    position: static;
-    display: inline-flex;
-    margin-top: 16px;
-    box-shadow: 4px 4px 0 var(--ink);
-    transform: none;
-  }
-
-  .stat-grid {
+  .hero-proof {
     grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+    margin-top: 36px;
   }
 
-  .stat-cell {
-    padding: 20px 14px;
-    border-top: 1px solid rgba(243, 237, 227, 0.22);
-    border-left: 0;
+  .hero-proof strong {
+    font-size: 1.6rem;
   }
 
-  .stat-cell:first-child {
-    padding-left: 14px;
+  .exam-band {
+    padding: 0 0 24px;
   }
 
-  .stat-cell:nth-child(odd) {
-    padding-left: 0;
-  }
-
-  .stat-cell:nth-child(even) {
-    border-left: 1px solid rgba(243, 237, 227, 0.22);
-  }
-
-  .stat-cell:nth-child(-n + 2) {
-    border-top: 0;
+  .exam-band-panel {
+    padding: 28px 20px;
+    border-radius: 24px;
   }
 
   .domain-row {
@@ -585,7 +566,7 @@
   }
 
   .board-row-head {
-    font-size: 0.52rem;
+    font-size: 0.5rem;
   }
 
   .board-page .board-row {
@@ -593,7 +574,7 @@
   }
 
   .board-name strong {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
   }
 
   .board-score,
@@ -613,7 +594,7 @@
 
   .board-card {
     padding: 18px 16px 14px;
-    box-shadow: 8px 8px 0 var(--red);
+    box-shadow: var(--shadow-sm);
   }
 
   .board-callout {
@@ -645,7 +626,7 @@
   }
 
   .bank-q-prompt {
-    font-size: 0.93rem;
+    font-size: 0.92rem;
   }
 
   .bank-start-row .btn {
@@ -692,13 +673,13 @@
   }
 
   .prompt-text {
-    font-size: 0.98rem;
+    font-size: 0.97rem;
   }
 
   .option {
     gap: 11px;
-    padding: 11px 11px;
-    font-size: 0.92rem;
+    padding: 11px;
+    font-size: 0.9rem;
   }
 
   .feedback {
@@ -775,6 +756,7 @@
     grid-template-columns: auto 1fr auto;
     gap: 8px;
     height: 58px;
+    padding: 0 var(--pad);
   }
 
   .runner-form-name,
@@ -810,7 +792,7 @@
 
   .runner-timer {
     padding: 7px 8px;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
   }
 
   .runner-main {
@@ -832,7 +814,7 @@
 
   .runner-nav .btn {
     padding: 12px 13px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .runner-side {
@@ -844,14 +826,9 @@
     grid-template-columns: repeat(7, 1fr);
   }
 
-  .runner-bar-inner {
-    padding: 0 var(--pad);
-  }
-
   .intro-card {
     max-width: 100%;
     padding: 22px 18px 20px;
-    box-shadow: 8px 8px 0 var(--ink);
   }
 
   .exam-intro-main h1 {
@@ -866,15 +843,11 @@
   .intro-structure-total {
     grid-template-columns: 1.4fr 0.5fr 0.6fr;
     padding: 11px 12px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .exam-topbar-inner {
     height: 56px;
-  }
-
-  .route-ticket {
-    box-shadow: 8px 8px 0 var(--ink);
   }
 
   .route-ticket h1 {
@@ -896,7 +869,6 @@
 
   .modal {
     padding: 26px 20px 22px;
-    box-shadow: 8px 8px 0 var(--red);
   }
 
   .modal h2 {
@@ -944,7 +916,7 @@
   }
 
   .score-split > div + div {
-    border-top: 1.5px solid rgba(243, 237, 227, 0.6);
+    border-top: 1px solid rgba(248, 245, 239, 0.18);
     border-left: 0;
   }
 
@@ -955,7 +927,7 @@
   .board-tab {
     flex: 1;
     padding: 11px 8px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
   }
 
   .board-controls {
