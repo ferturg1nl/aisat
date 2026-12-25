@@ -159,6 +159,7 @@ function ExamRunner({ form }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [confirmOpen, calcOpen]);
 
+  // Keyboard shortcuts during a module.
   useEffect(() => {
     if (!exam || !MODULE_ORDER.includes(phase)) return undefined;
     const onKey = (e) => {
@@ -172,6 +173,7 @@ function ExamRunner({ form }) {
         if (idx < (q.options?.length || 0)) setValue(idx);
       }
     };
+    // qs/safeIndex/q available via closure over latest render; attach fresh each render by re-running effect.
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -412,6 +414,7 @@ function ExamRunner({ form }) {
     if (postState === "error") setPostState("idle");
   }
 
+  // ----- INTRO -----
   if (!exam || phase === "intro") {
     return (
       <IntroScreen
@@ -425,6 +428,7 @@ function ExamRunner({ form }) {
     );
   }
 
+  // ----- RESULTS -----
   if (phase === "results" && result) {
     return (
       <ResultsScreen
@@ -443,6 +447,7 @@ function ExamRunner({ form }) {
     );
   }
 
+  // ----- INTERLUDES -----
   if (phase === "route-rw" || phase === "route-math") {
     const isRw = phase === "route-rw";
     const r = isRw ? route.rw : route.math;
@@ -474,6 +479,7 @@ function ExamRunner({ form }) {
     );
   }
 
+  // ----- RUNNER -----
   const moduleInfo = MODULE_INFO[phase];
   if (!moduleInfo) return <Navigate to="/exams" replace />;
 
@@ -554,8 +560,8 @@ function ExamRunner({ form }) {
                   <strong>{String(safeIndex + 1).padStart(2, "0")}</strong>
                 </div>
                 <div className="runner-qtags">
-                  <span className={`tag tag-section tag-${q.section}`}>{SECTION_SHORT[q.section]}</span>
-                  <span>{q.domain}</span>
+                  <span className={`psycho-chip ${q.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{SECTION_SHORT[q.section]}</span>
+                  <span className="psycho-chip chip-neutral chip-topic">{q.domain}</span>
                   <i aria-hidden="true" />
                   <span>{q.skill}</span>
                 </div>
@@ -574,7 +580,7 @@ function ExamRunner({ form }) {
               </div>
             ) : null}
 
-            <QuestionPanel q={q} value={value} onChange={setValue} />
+            <QuestionPanel q={q} value={value} onChange={setValue} showTools={false} />
 
             <div className="runner-nav">
               <button type="button" className="btn btn-ghost" disabled={safeIndex === 0} onClick={() => goTo(safeIndex - 1)}>
@@ -1052,7 +1058,7 @@ function ResultsScreen({ form, result, name, onNameChange, postState, postError,
             <div className="exam-review-head">
               <div>
                 <span className="mono-label">ANSWER REVIEW · MISSED FIRST</span>
-                <h2>Every question, every reason</h2>
+                <h2>Every question, every answer</h2>
               </div>
               <p>Tap a row to open the full question and explanation.</p>
             </div>
@@ -1070,9 +1076,9 @@ function ResultsScreen({ form, result, name, onNameChange, postState, postError,
                       <span className="exam-review-num">{String(item.number).padStart(2, "0")}</span>
                       <span className="exam-review-row-main">
                         <strong>{item.q.skill}</strong>
-                        <small>{item.q.domain}</small>
+                        <span className="psycho-chip chip-neutral chip-topic">{item.q.domain}</span>
                       </span>
-                      <span className={`tag tag-section tag-${item.q.section}`}>{SECTION_SHORT[item.q.section]}</span>
+                      <span className={`psycho-chip ${item.q.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{SECTION_SHORT[item.q.section]}</span>
                       <span className={`status-pill status-${item.status}`}>
                         {item.status === "correct" ? <Check size={13} /> : item.status === "incorrect" ? <Close size={13} /> : null}
                         {item.status === "correct" ? "Correct" : item.status === "incorrect" ? "Incorrect" : "Skipped"}
