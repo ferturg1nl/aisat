@@ -128,6 +128,8 @@
     grid-template-columns: 1fr;
     gap: 24px;
   }
+  .practice-question-row { flex-direction: column; }
+  .practice-question-row > .desmos-panel { flex: 1 1 auto; max-width: 100%; width: 100%; }
 
   .heading-side {
     max-width: 600px;
