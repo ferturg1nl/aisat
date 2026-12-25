@@ -160,7 +160,7 @@ export default function StudyPlan() {
                     <span className="plan-week-num">WEEK {week.week}</span>
                     <h2>{week.title}</h2>
                     <div className="plan-week-tags">
-                      {week.focus.map((name) => <span key={name}>{name}</span>)}
+                      {week.focus.map((name) => <span key={name} className="psycho-chip chip-neutral chip-topic">{name}</span>)}
                     </div>
                   </div>
                   <div className="plan-week-count">

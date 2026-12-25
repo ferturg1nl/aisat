@@ -41,7 +41,7 @@ export default function Achievements() {
   const mistakeMeta = getMistakeMeta(user.id);
   const corrected = Object.values(mistakeMeta).filter((m) => m.corrected).length;
   const vocabCount = Object.values(getVocabProgress(user.id)).filter((v) => v.saved).length;
-  const exams = 0;
+  const exams = 0; // could be derived; keep simple
 
   const ctx = {
     diagnostics: diag.length,
@@ -54,6 +54,7 @@ export default function Achievements() {
     perfectSets: 0,
   };
 
+  // bump streak implicitly via daily visit
   evaluateAchievements(user.id, ctx);
   const unlocked = new Set(getAchievements(user.id));
   void tick;
