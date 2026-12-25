@@ -34,6 +34,7 @@ const NAV_EXPLORE = [
   { to: "/diagnostic", label: "Diagnostic Test", icon: Target },
   { to: "/question-bank", label: "Question Bank", icon: BookOpen },
   { to: "/practice?mode=quick&count=10", label: "Learn and practice", icon: Pencil, practice: true },
+  { to: "/practice?mode=section&time=20&count=20", label: "Timed section", icon: Clock, practice: true },
   { to: "/practice?section=rw&domain=Standard%20English%20Conventions&count=10", label: "Grammar drill", icon: BookOpen, practice: true },
   { to: "/mistakes", label: "Mistake Review", icon: BookOpen },
   { to: "/saved", label: "Saved Questions", icon: BookOpen },
@@ -128,7 +129,7 @@ export default function Sidebar({ open = false, onClose }) {
             </div>
           </div>
           <div className="side-score-foot">
-            <Calendar size={18} />
+            <Calendar size={15} />
             <span>{days > 0 ? `${days} days until your SAT` : days === 0 ? "Your SAT is today" : "Update your test date"}</span>
             <small>{formatTestDate(user.testDate)}</small>
           </div>
@@ -146,7 +147,7 @@ export default function Sidebar({ open = false, onClose }) {
               : "Create a free account, take the diagnostic, and unlock your estimate and study plan."}
           </p>
           <Link className="side-score-cta" to={user ? "/diagnostic" : "/signup"} onClick={onClose}>
-            {user ? "Take diagnostic" : "Create account"} <ArrowRight size={14} />
+            {user ? "Take diagnostic" : "Create account"} <ArrowRight size={15} />
           </Link>
         </div>
       )}
@@ -209,7 +210,7 @@ export default function Sidebar({ open = false, onClose }) {
         ) : (
           <div className="side-account-cta">
             <Link className="btn btn-paper btn-block btn-sm" to="/signup" onClick={onClose}>
-              Create free account <ArrowRight size={14} />
+              Create free account <ArrowRight size={15} />
             </Link>
             <Link className="side-login-link" to="/login" onClick={onClose}>I already have an account</Link>
             <p className="side-note">Independent SAT prep · Free forever</p>
