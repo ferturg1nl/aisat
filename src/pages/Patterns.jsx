@@ -139,7 +139,7 @@ export default function Patterns() {
                   <div className="bank-q-num">{p.id.split("-").pop().toUpperCase()}</div>
                   <div className="bank-q-main">
                     <div className="bank-q-tags">
-                      <span className={`tag tag-section tag-${p.section}`}>{SECTION_SHORT[p.section]}</span>
+                      <span className={`psycho-chip ${p.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{SECTION_SHORT[p.section]}</span>
                       <span>{p.skill}</span>
                     </div>
                     <p className="bank-q-prompt" style={{ fontWeight: 600 }}>{p.name}</p>

@@ -99,6 +99,7 @@ export default function Analytics() {
   const history = getDiagnosticHistory(user.id);
   const attempts = getAttempts();
   const mistakeMeta = getMistakeMeta(user.id);
+  // Weakness dashboard: domains with most misses.
   const domainMiss = {};
   for (const [id, a] of Object.entries(attempts)) {
     const q = questionById[id];
@@ -227,7 +228,7 @@ export default function Analytics() {
                 {latest.domains.map((row) => (
                   <div className="analytics-domain-row" key={row.name}>
                     <div className="analytics-domain-main">
-                      <span className={`tag tag-section tag-${row.section}`}>{row.section === "rw" ? "R&W" : "MATH"}</span>
+                      <span className={`psycho-chip ${row.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{row.section === "rw" ? "R&W" : "MATH"}</span>
                       <div>
                         <strong>{row.name}</strong>
                         <small>{SECTION_LABELS[row.section]} · {row.correct}/{row.total} correct</small>
@@ -257,7 +258,7 @@ export default function Analytics() {
                   {weakDomains.map((row) => (
                     <div className="analytics-domain-row" key={row.name}>
                       <div className="analytics-domain-main">
-                        <span className={`tag tag-section tag-${row.section}`}>{row.section === "rw" ? "R&W" : "MATH"}</span>
+                        <span className={`psycho-chip ${row.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{row.section === "rw" ? "R&W" : "MATH"}</span>
                         <div>
                           <strong>{row.name}</strong>
                           <small>{row.missed} missed of {row.total} attempted</small>

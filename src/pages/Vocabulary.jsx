@@ -24,11 +24,11 @@ function shuffle(arr) {
 export default function Vocabulary() {
   const { user } = useAuth();
   const [tick, setTick] = useState(0);
-  const [mode, setMode] = useState("flashcards"); // flashcards | quiz | context | library
+  const [mode, setMode] = useState("flashcards"); // flashcards | quiz | library
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [search, setSearch] = useState("");
-  const [quizState, setQuizState] = useState(null);
+  const [quizState, setQuizState] = useState(null); // { word, options, chosen, correct }
   const [contextState, setContextState] = useState(null);
 
   useEffect(() => {
@@ -69,6 +69,7 @@ export default function Vocabulary() {
     setTick((v) => v + 1);
   }
 
+  // Flashcard mode
   const cardWord = (dueWords.length ? dueWords : libraryWords)[index % Math.max(1, (dueWords.length ? dueWords : libraryWords).length)] || VOCAB_WORDS[0];
 
   function nextCard() {
@@ -83,6 +84,7 @@ export default function Vocabulary() {
     setTick((v) => v + 1);
   }
 
+  // Quiz mode
   function startQuiz() {
     const pool = savedWords.length >= 4 ? savedWords : VOCAB_WORDS.slice(0, 12);
     const word = pool[Math.floor(Math.random() * pool.length)];
