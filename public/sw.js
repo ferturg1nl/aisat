@@ -1,5 +1,6 @@
 const CACHE = "aisat-v2";
-const SHELL = ["/", "/index.html", "/manifest.json"];
+const BASE = new URL(".", self.location).pathname;
+const SHELL = [BASE, `${BASE}index.html`, `${BASE}manifest.json`];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}));
@@ -36,7 +37,7 @@ self.addEventListener("fetch", (e) => {
           }
           return res;
         })
-        .catch(() => cached || caches.match("/index.html"));
+        .catch(() => cached || caches.match(`${BASE}index.html`));
       return cached || network;
     })
   );
