@@ -1,3 +1,6 @@
+// Original Math questions written in the digital SAT format.
+// These are not College Board questions.
+
 import { shuffleOptions } from "./shuffle.js";
 
 const mc = (n, domain, skill, difficulty, prompt, options, answer, explanation) => ({
