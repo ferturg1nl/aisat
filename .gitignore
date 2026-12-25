@@ -5,3 +5,4 @@ data/leaderboard.json
 .DS_Store
 src/data/generated.js
 src/data/bridge.js
+data/groups.json

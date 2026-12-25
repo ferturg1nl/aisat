@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/gen-questions.mjs && node scripts/gen-bridge.mjs && NODE_ENV=development node server.js",
-    "build": "node scripts/gen-questions.mjs && node scripts/gen-bridge.mjs && vite build",
+    "dev": "node scripts/gen-bridge.mjs && NODE_ENV=development node server.js",
+    "build": "node scripts/gen-bridge.mjs && vite build",
     "start": "NODE_ENV=production node server.js"
   },
   "dependencies": {
