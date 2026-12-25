@@ -1,37 +1,66 @@
-aW1wb3J0IHsgY3JlYXRlQ29udGV4dCwgdXNlQ2FsbGJhY2ssIHVzZUNvbnRleHQsIHVzZUVmZmVjdCwg
-dXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7Cgpjb25zdCBLRVkgPSAiYWlzYXQudGhlbWUudjEiOwpleHBv
-cnQgY29uc3QgVEhFTUVTID0gWwogIHsgaWQ6ICJ3aW5lIiwgbmFtZTogIldpbmUgJiBJdm9yeSIsIG5v
-dGU6ICJUaGUgb3JpZ2luYWwgZWRpdG9yaWFsIGxvb2suIiB9LAogIHsgaWQ6ICJtaWRuaWdodCIsIG5h
-bWU6ICJNaWRuaWdodCIsIG5vdGU6ICJEYXJrIHNpZGViYXIsIGRhcmsgcGFnZS4iIH0sCiAgeyBpZDog
-InBhcGVyIiwgbmFtZTogIlBhcGVyIiwgbm90ZTogIkNsZWFuLCBtaW5pbWFsLCBoaWdoIGNvbnRyYXN0
-LiIgfSwKICB7IGlkOiAiZm9yZXN0IiwgbmFtZTogIkZvcmVzdCIsIG5vdGU6ICJEZWVwIGdyZWVuIG9u
-IHNvZnQgc2FnZS4iIH0sCiAgeyBpZDogIm9jZWFuIiwgbmFtZTogIk9jZWFuIiwgbm90ZTogIkJsdWUg
-b24gcGFsZSBza3kuIiB9LAogIHsgaWQ6ICJzbGF0ZSIsIG5hbWU6ICJTbGF0ZSIsIG5vdGU6ICJOZXV0
-cmFsIGdyYXksIGNvb2wgYW5kIGNhbG0uIiB9LAogIHsgaWQ6ICJhbWJlciIsIG5hbWU6ICJBbWJlciIs
-IG5vdGU6ICJXYXJtIGdvbGQgb24gY3JlYW0uIiB9LAogIHsgaWQ6ICJyb3NlIiwgbmFtZTogIlJvc2Ui
-LCBub3RlOiAiUGluayBvbiBibHVzaC4iIH0sCiAgeyBpZDogImVtZXJhbGQiLCBuYW1lOiAiRW1lcmFs
-ZCIsIG5vdGU6ICJCcmlnaHQgZ3JlZW4gb24gbWludC4iIH0sCiAgeyBpZDogImluZGlnbyIsIG5hbWU6
-ICJJbmRpZ28iLCBub3RlOiAiUHN5Y2hTQVQtc3R5bGU6IGRlZXAgYmx1ZSBvbiBsYXZlbmRlci4iIH0s
-CiAgeyBpZDogInRlYWwiLCBuYW1lOiAiVGVhbCIsIG5vdGU6ICJUZWFsIG9uIGFxdWEuIiB9LAogIHsg
-aWQ6ICJjaGFyY29hbCIsIG5hbWU6ICJDaGFyY29hbCIsIG5vdGU6ICJEYXJrIG5ldXRyYWwsIG1pbmlt
-YWwuIiB9LAogIHsgaWQ6ICJzYW5kIiwgbmFtZTogIlNhbmQiLCBub3RlOiAiRWFydGh5IGJyb3duIG9u
-IHNhbmQuIiB9LAogIHsgaWQ6ICJwbHVtIiwgbmFtZTogIlBsdW0iLCBub3RlOiAiUHVycGxlIG9uIGxp
-bGFjLiIgfSwKICB7IGlkOiAiY29yYWwiLCBuYW1lOiAiQ29yYWwiLCBub3RlOiAiQnJpZ2h0IHJlZCBv
-biBibHVzaC4iIH0sCl07CgpmdW5jdGlvbiByZWFkVGhlbWUoKSB7CiAgdHJ5IHsKICAgIGNvbnN0IHZh
-bHVlID0gbG9jYWxTdG9yYWdlLmdldEl0ZW0oS0VZKTsKICAgIGlmIChUSEVNRVMuc29tZSgodCkgPT4g
-dC5pZCA9PT0gdmFsdWUpKSByZXR1cm4gdmFsdWU7CiAgfSBjYXRjaCB7CiAgICAvLyBpZ25vcmUKICB9
-CiAgcmV0dXJuICJpbmRpZ28iOwp9CgpmdW5jdGlvbiBhcHBseVRoZW1lKGlkKSB7CiAgaWYgKHR5cGVv
-ZiBkb2N1bWVudCAhPT0gInVuZGVmaW5lZCIpIHsKICAgIGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5z
-ZXRBdHRyaWJ1dGUoImRhdGEtdGhlbWUiLCBpZCk7CiAgfQp9Cgpjb25zdCBUaGVtZUNvbnRleHQgPSBj
-cmVhdGVDb250ZXh0KG51bGwpOwoKZXhwb3J0IGZ1bmN0aW9uIFRoZW1lUHJvdmlkZXIoeyBjaGlsZHJl
-biB9KSB7CiAgY29uc3QgW3RoZW1lLCBzZXRUaGVtZVN0YXRlXSA9IHVzZVN0YXRlKHJlYWRUaGVtZSk7
-CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBhcHBseVRoZW1lKHRoZW1lKTsKICB9LCBbdGhlbWVdKTsK
-CiAgY29uc3Qgc2V0VGhlbWUgPSB1c2VDYWxsYmFjaygoaWQpID0+IHsKICAgIGlmICghVEhFTUVTLnNv
-bWUoKHQpID0+IHQuaWQgPT09IGlkKSkgcmV0dXJuOwogICAgdHJ5IHsKICAgICAgbG9jYWxTdG9yYWdl
-LnNldEl0ZW0oS0VZLCBpZCk7CiAgICB9IGNhdGNoIHsKICAgICAgLy8gaWdub3JlCiAgICB9CiAgICBz
-ZXRUaGVtZVN0YXRlKGlkKTsKICAgIGFwcGx5VGhlbWUoaWQpOwogIH0sIFtdKTsKCiAgY29uc3QgdmFs
-dWUgPSB7IHRoZW1lLCBzZXRUaGVtZSwgdGhlbWVzOiBUSEVNRVMgfTsKICByZXR1cm4gPFRoZW1lQ29u
-dGV4dC5Qcm92aWRlciB2YWx1ZT17dmFsdWV9PntjaGlsZHJlbn08L1RoZW1lQ29udGV4dC5Qcm92aWRl
-cj47Cn0KCmV4cG9ydCBmdW5jdGlvbiB1c2VUaGVtZSgpIHsKICBjb25zdCB2YWx1ZSA9IHVzZUNvbnRl
-eHQoVGhlbWVDb250ZXh0KTsKICBpZiAoIXZhbHVlKSB0aHJvdyBuZXcgRXJyb3IoInVzZVRoZW1lIG11
-c3QgYmUgdXNlZCBpbnNpZGUgVGhlbWVQcm92aWRlciIpOwogIHJldHVybiB2YWx1ZTsKfQ==
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+
+const KEY = "aisat.theme.v1";
+export const THEMES = [
+  { id: "wine", name: "Wine & Ivory", note: "The original editorial look." },
+  { id: "midnight", name: "Midnight", note: "Dark sidebar, dark page." },
+  { id: "paper", name: "Paper", note: "Clean, minimal, high contrast." },
+  { id: "forest", name: "Forest", note: "Deep green on soft sage." },
+  { id: "ocean", name: "Ocean", note: "Blue on pale sky." },
+  { id: "slate", name: "Slate", note: "Neutral gray, cool and calm." },
+  { id: "amber", name: "Amber", note: "Warm gold on cream." },
+  { id: "rose", name: "Rose", note: "Pink on blush." },
+  { id: "emerald", name: "Emerald", note: "Bright green on mint." },
+  { id: "indigo", name: "Indigo", note: "PsychSAT-style: deep blue on lavender." },
+  { id: "teal", name: "Teal", note: "Teal on aqua." },
+  { id: "charcoal", name: "Charcoal", note: "Dark neutral, minimal." },
+  { id: "sand", name: "Sand", note: "Earthy brown on sand." },
+  { id: "plum", name: "Plum", note: "Purple on lilac." },
+  { id: "coral", name: "Coral", note: "Bright red on blush." },
+];
+
+function readTheme() {
+  try {
+    const value = localStorage.getItem(KEY);
+    if (THEMES.some((t) => t.id === value)) return value;
+  } catch {
+    // ignore
+  }
+  return "indigo";
+}
+
+function applyTheme(id) {
+  if (typeof document !== "undefined") {
+    document.documentElement.setAttribute("data-theme", id);
+  }
+}
+
+const ThemeContext = createContext(null);
+
+export function ThemeProvider({ children }) {
+  const [theme, setThemeState] = useState(readTheme);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const setTheme = useCallback((id) => {
+    if (!THEMES.some((t) => t.id === id)) return;
+    try {
+      localStorage.setItem(KEY, id);
+    } catch {
+      // ignore
+    }
+    setThemeState(id);
+    applyTheme(id);
+  }, []);
+
+  const value = { theme, setTheme, themes: THEMES };
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
+export function useTheme() {
+  const value = useContext(ThemeContext);
+  if (!value) throw new Error("useTheme must be used inside ThemeProvider");
+  return value;
+}
