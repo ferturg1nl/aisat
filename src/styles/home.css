@@ -179,6 +179,7 @@
   color: var(--red);
 }
 
+/* Stat band */
 .stat-band {
   border-top: 1.5px solid var(--ink);
   border-bottom: 1.5px solid var(--ink);
@@ -229,6 +230,7 @@
   text-transform: uppercase;
 }
 
+/* Home question bank */
 .home-bank {
   background: var(--paper);
 }
@@ -345,6 +347,7 @@
   text-underline-offset: 3px;
 }
 
+/* Exam band */
 .exam-band {
   padding: clamp(68px, 8vw, 114px) 0;
   border-top: 1.5px solid var(--ink);
@@ -512,6 +515,7 @@
   line-height: 1.6;
 }
 
+/* Home leaderboard */
 .home-board {
   background: var(--paper);
 }
@@ -586,6 +590,7 @@
   margin-top: 16px;
 }
 
+/* Method */
 .method-section {
   padding: clamp(68px, 8vw, 112px) 0;
   border-top: 1.5px solid var(--ink);
@@ -665,6 +670,7 @@
   text-underline-offset: 3px;
 }
 
+/* Final call to action */
 .final-cta {
   position: relative;
   overflow: hidden;
