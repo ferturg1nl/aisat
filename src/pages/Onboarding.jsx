@@ -23,16 +23,17 @@ function write(value) {
 }
 
 const CHALLENGES = [
+  "Math",
   "Reading & Writing",
+  "Timing / pacing",
+  "Test anxiety",
   "Algebra",
   "Advanced Math",
   "Problem-Solving & Data Analysis",
   "Geometry & Trigonometry",
-  "Timing / pacing",
-  "Test anxiety",
 ];
 
-const FREQUENCIES = ["1-2 days/week", "3-4 days/week", "5+ days/week", "Daily"];
+const FREQUENCIES = ["Daily", "5 days/week", "2-3 days/week"];
 
 export function getOnboarding() {
   return read();

@@ -106,8 +106,8 @@ export default function Saved() {
                   <div className="bank-q-num"><Bookmark size={16} filled /></div>
                   <div className="bank-q-main">
                     <div className="bank-q-tags">
-                      <span className={`tag tag-section tag-${q.section}`}>{SECTION_SHORT[q.section]}</span>
-                      <span>{q.domain}</span>
+                      <span className={`psycho-chip ${q.section === "math" ? "chip-math" : "chip-rw"} chip-topic`}>{SECTION_SHORT[q.section]}</span>
+                      <span className="psycho-chip chip-neutral chip-topic">{q.domain}</span>
                       <i aria-hidden="true" />
                       <span>{q.skill}</span>
                       <span className={`diff diff-${q.difficulty}`}>{q.difficulty}</span>
