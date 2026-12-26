@@ -15,8 +15,8 @@ jobs:
       - name: Combine chunks
         run: |
           python3 - <<'PY'
-          import gzip, glob, os
-          chunks = sorted(glob.glob('_er_*.txt'))
+          import gzip, glob, os, re
+          chunks = sorted(glob.glob('_er_*.txt'), key=lambda f: int(re.search(r'_er_(\d+)\.txt', f).group(1)))
           if not chunks:
               print('No chunks found')
               exit(0)
