@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import LeaderboardRows, { isThisWeek, sortExamEntries, sortPracticeEntries } from "../components/LeaderboardRows.jsx";
 import { ArrowRight, ArrowUpRight, Asterisk, TrendUp } from "../components/Icons.jsx";
+import { fetchLeaderboard } from "../lib/leaderboardClient.js";
 
 export default function Leaderboard() {
   const [searchParams] = useSearchParams();
@@ -17,19 +18,15 @@ export default function Leaderboard() {
     let alive = true;
     setLoading(true);
     setError("");
-    fetch(group ? `/api/leaderboard?group=${encodeURIComponent(group)}` : "/api/leaderboard")
-      .then((r) => {
-        if (!r.ok) throw new Error("The leaderboard service did not answer.");
-        return r.json();
-      })
+    fetchLeaderboard(group)
       .then((payload) => {
         if (!alive) return;
         setData(payload);
         setLoading(false);
       })
-      .catch(() => {
+      .catch((err) => {
         if (!alive) return;
-        setError("The leaderboard could not load. Check that the server is running, then try again.");
+        setError(err?.message || "The leaderboard could not load. Check that the server is running, then try again.");
         setLoading(false);
       });
     return () => {
