@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '_er_*.txt'
+  workflow_dispatch:
 jobs:
   combine:
     runs-on: ubuntu-latest
