@@ -15,13 +15,12 @@ jobs:
       - name: Combine chunks
         run: |
           python3 - <<'PY'
-          import base64, gzip, glob, os
+          import gzip, glob, os
           chunks = sorted(glob.glob('_er_*.txt'))
           if not chunks:
               print('No chunks found')
               exit(0)
-          b64 = ''.join(open(f).read() for f in chunks)
-          data = base64.b64decode(b64)
+          data = b''.join(open(f, 'rb').read() for f in chunks)
           raw = gzip.decompress(data)
           os.makedirs('src/pages', exist_ok=True)
           with open('src/pages/ExamRunner.jsx', 'wb') as f:
