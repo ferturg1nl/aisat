@@ -1,0 +1,43 @@
+name: Combine ExamRunner chunks
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_er_*.txt'
+jobs:
+  combine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Combine chunks
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, glob, os
+          chunks = sorted(glob.glob('_er_*.txt'))
+          if not chunks:
+              print('No chunks found')
+              exit(0)
+          b64 = ''.join(open(f).read() for f in chunks)
+          data = base64.b64decode(b64)
+          raw = gzip.decompress(data)
+          os.makedirs('src/pages', exist_ok=True)
+          with open('src/pages/ExamRunner.jsx', 'wb') as f:
+              f.write(raw)
+          for f in chunks:
+              os.remove(f)
+          print('Combined', len(chunks), 'chunks into', len(raw), 'bytes')
+          PY
+      - name: Commit combined file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/pages/ExamRunner.jsx
+          git rm -f _er_*.txt 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Combine ExamRunner chunks into full file"
+          git push
