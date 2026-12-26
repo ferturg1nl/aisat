@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import AccountGate from "../components/AccountGate.jsx";
 import { ArrowRight, Bookmark, Check, Close, Sparkle } from "../components/Icons.jsx";
 import { useAuth } from "../lib/auth.jsx";
 import { VOCAB_WORDS } from "../data/vocab.js";
@@ -41,20 +40,14 @@ export default function Vocabulary() {
     };
   }, []);
 
-  if (!user) {
-    return (
-      <AccountGate
-        title="Vocabulary practice needs an account."
-        text="Create a free account so your saved words and review schedule can be saved to you."
-      />
-    );
-  }
+  const userId = user?.id || "guest";
+  const isGuest = !user;
 
-  const progress = getVocabProgress(user.id);
+  const progress = getVocabProgress(userId);
   void tick;
 
   const savedWords = VOCAB_WORDS.filter((w) => progress[w.word]?.saved);
-  const dueWords = savedWords.filter((w) => isDue(user.id, w.word));
+  const dueWords = savedWords.filter((w) => isDue(userId, w.word));
   const libraryWords = savedWords.length ? savedWords : VOCAB_WORDS.slice(0, 20);
 
   const filteredList = VOCAB_WORDS.filter((w) =>
@@ -64,8 +57,8 @@ export default function Vocabulary() {
   );
 
   function toggleSave(word) {
-    const state = getWordState(user.id, word);
-    setWordSaved(user.id, word, !state.saved);
+    const state = getWordState(userId, word);
+    setWordSaved(userId, word, !state.saved);
     setTick((v) => v + 1);
   }
 
@@ -78,7 +71,7 @@ export default function Vocabulary() {
   }
 
   function markCard(correct) {
-    recordVocabAnswer(user.id, cardWord.word, correct);
+    recordVocabAnswer(userId, cardWord.word, correct);
     setFlipped(false);
     setIndex((i) => i + 1);
     setTick((v) => v + 1);
@@ -96,7 +89,7 @@ export default function Vocabulary() {
   function answerQuiz(opt) {
     if (!quizState || quizState.chosen) return;
     const correct = opt.word === quizState.word.word;
-    recordVocabAnswer(user.id, quizState.word.word, correct);
+    recordVocabAnswer(userId, quizState.word.word, correct);
     setQuizState((s) => ({ ...s, chosen: opt.word, correct }));
     setTick((v) => v + 1);
   }
@@ -114,7 +107,7 @@ export default function Vocabulary() {
   function answerContext(opt) {
     if (!contextState || contextState.chosen) return;
     const correct = opt.word === contextState.word.word;
-    recordVocabAnswer(user.id, contextState.word.word, correct);
+    recordVocabAnswer(userId, contextState.word.word, correct);
     setContextState((s) => ({ ...s, chosen: opt.word, correct }));
     setTick((v) => v + 1);
   }
@@ -131,6 +124,15 @@ export default function Vocabulary() {
           </p>
         </div>
       </section>
+
+      {isGuest ? (
+        <div className="container" style={{ marginTop: 12 }}>
+          <div className="panel" style={{ padding: 12, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 13 }}>You are practicing as a guest. Saved words stay on this device.</span>
+            <Link className="btn btn-outline btn-sm" to="/signup">Create an account to sync <ArrowRight size={13} /></Link>
+          </div>
+        </div>
+      ) : null}
 
       <div className="container">
         <div className="dash-stats" style={{ marginBottom: 20 }}>
@@ -171,7 +173,7 @@ export default function Vocabulary() {
             </p>
             <div style={{ display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>
               <button type="button" className="btn btn-outline btn-sm" onClick={() => toggleSave(cardWord.word)}>
-                <Bookmark size={14} /> {getWordState(user.id, cardWord.word).saved ? "Saved" : "Save word"}
+                <Bookmark size={14} /> {getWordState(userId, cardWord.word).saved ? "Saved" : "Save word"}
               </button>
               <button type="button" className="btn btn-ghost btn-sm" onClick={nextCard}>Skip</button>
               <button type="button" className="btn btn-primary btn-sm" onClick={() => markCard(true)}><Check size={14} /> Got it</button>
@@ -289,7 +291,7 @@ export default function Vocabulary() {
             </div>
             <div className="bank-list">
               {filteredList.map((w) => {
-                const state = getWordState(user.id, w.word);
+                const state = getWordState(userId, w.word);
                 return (
                   <article className="bank-q" key={w.word}>
                     <div className="bank-q-num" style={{ fontSize: 12 }}>{state.saved ? "★" : ""}</div>
@@ -317,4 +319,3 @@ export default function Vocabulary() {
     </div>
   );
 }
-

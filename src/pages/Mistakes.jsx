@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import AccountGate from "../components/AccountGate.jsx";
 import QuestionPanel from "../components/QuestionPanel.jsx";
 import { ArrowRight, BookOpen, Check, ChevronLeft, Close, Pencil } from "../components/Icons.jsx";
 import { useAuth } from "../lib/auth.jsx";
@@ -39,19 +38,13 @@ export default function Mistakes() {
     };
   }, []);
 
-  if (!user) {
-    return (
-      <AccountGate
-        title="Your mistake log needs an account."
-        text="Create a free account so missed questions, notes, and corrected status can be saved to you."
-      />
-    );
-  }
+  const userId = user?.id || "guest";
+  const isGuest = !user;
 
   const attempts = getAttempts();
   const missedIds = Object.keys(attempts).filter((id) => attempts[id]?.status === "incorrect" && questionById[id]);
-  ensureMistakeEntries(user.id, missedIds);
-  const meta = getMistakeMeta(user.id);
+  ensureMistakeEntries(userId, missedIds);
+  const meta = getMistakeMeta(userId);
   void tick;
 
   const items = missedIds
@@ -63,7 +56,7 @@ export default function Mistakes() {
     .filter((row) => (section === "all" || row.q.section === section))
     .filter((row) => (domain === "all" || row.q.domain === domain))
     .filter((row) => (showCorrected ? true : !row.meta.corrected))
-    .filter((row) => (dueOnly ? isMistakeDue(user.id, row.id) : true))
+    .filter((row) => (dueOnly ? isMistakeDue(userId, row.id) : true))
     .filter((row) => (tagFilter === "all" ? true : (row.meta.tag || "none") === tagFilter));
 
   const totalMissed = missedIds.length;
@@ -82,7 +75,7 @@ export default function Mistakes() {
   function saveNote(id) {
     const draft = notesDraft[id];
     if (draft === undefined) return;
-    setMistakeNote(user.id, id, draft);
+    setMistakeNote(userId, id, draft);
     setNotesDraft((prev) => {
       const next = { ...prev };
       delete next[id];
@@ -92,6 +85,14 @@ export default function Mistakes() {
 
   return (
     <div className="page mistakes-page">
+      {isGuest ? (
+        <div className="container" style={{ marginTop: 12 }}>
+          <div className="panel" style={{ padding: 12, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 13 }}>You are reviewing as a guest. Your notes and corrected status are saved on this device only.</span>
+            <Link className="btn btn-outline btn-sm" to="/signup">Create an account to sync <ArrowRight size={13} /></Link>
+          </div>
+        </div>
+      ) : null}
       <section className="page-head">
         <div className="container">
           <p className="eyebrow"><span>MISTAKE REVIEW</span> Learn from the misses</p>
@@ -197,7 +198,7 @@ export default function Mistakes() {
                           <label style={{ display: "block", fontSize: 12, fontWeight: 600, marginBottom: 4 }}>Tag (why you missed it)</label>
                           <select
                             value={row.meta.tag || ""}
-                            onChange={(e) => { setMistakeTag(user.id, row.id, e.target.value || null); setTick((v) => v + 1); }}
+                            onChange={(e) => { setMistakeTag(userId, row.id, e.target.value || null); setTick((v) => v + 1); }}
                             style={{ padding: "6px 10px", borderRadius: 8, border: "1px solid #ccc", fontFamily: "inherit", fontSize: 13 }}
                           >
                             <option value="">No tag</option>
@@ -214,7 +215,7 @@ export default function Mistakes() {
                           <button
                             type="button"
                             className={`btn btn-xs ${row.meta.corrected ? "btn-ghost" : "btn-primary"}`}
-                            onClick={() => markMistakeCorrected(user.id, row.id, !row.meta.corrected)}
+                            onClick={() => markMistakeCorrected(userId, row.id, !row.meta.corrected)}
                           >
                             <Check size={13} /> {row.meta.corrected ? "Mark as not corrected" : "Mark corrected"}
                           </button>
@@ -236,4 +237,3 @@ export default function Mistakes() {
     </div>
   );
 }
-
