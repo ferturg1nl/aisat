@@ -1,6 +1,6 @@
-const CACHE = "aisat-v2";
+const CACHE = "aisat-v3";
 const BASE = new URL(".", self.location).pathname;
-const SHELL = [BASE, `${BASE}index.html`, `${BASE}manifest.json`];
+const SHELL = [BASE, `${BASE}index.html`, `${BASE}manifest.json`, `${BASE}offline.html`];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}));
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (e) => {
           }
           return res;
         })
-        .catch(() => cached || caches.match(`${BASE}index.html`));
+        .catch(() => cached || caches.match(`${BASE}offline.html`) || caches.match(`${BASE}index.html`));
       return cached || network;
     })
   );

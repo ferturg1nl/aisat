@@ -1,4 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { migrateGuestMistakes } from "./mistakes.js";
+import { migrateGuestVocab } from "./vocab.js";
 
 const ACCOUNTS_KEY = "redline.accounts.v1";
 const SESSION_KEY = "redline.session.v1";
@@ -226,6 +228,7 @@ export function AuthProvider({ children }) {
     write(SESSION_KEY, account.id);
     const safe = publicUser(account);
     setUser(safe);
+    try { migrateGuestMistakes(account.id); migrateGuestVocab(account.id); } catch {}
     if (typeof window !== "undefined") window.dispatchEvent(new Event("redline:account"));
     return { ok: true, user: safe };
   }, []);

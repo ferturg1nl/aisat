@@ -1,27 +1,29 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import Sidebar from "./components/Sidebar.jsx";
 import Logo from "./components/Logo.jsx";
 import { ArrowRight, Asterisk, Menu } from "./components/Icons.jsx";
 import { useAuth } from "./lib/auth.jsx";
-import Home from "./pages/Home.jsx";
-import QuestionBank from "./pages/QuestionBank.jsx";
-import PracticePage from "./pages/Practice.jsx";
-import Mistakes from "./pages/Mistakes.jsx";
-import Vocabulary from "./pages/Vocabulary.jsx";
-import Patterns from "./pages/Patterns.jsx";
-import Saved from "./pages/Saved.jsx";
-import Achievements from "./pages/Achievements.jsx";
-import Exams from "./pages/Exams.jsx";
-import ExamRunnerPage from "./pages/ExamRunner.jsx";
-import Leaderboard from "./pages/Leaderboard.jsx";
-import Diagnostic from "./pages/Diagnostic.jsx";
-import Onboarding from "./pages/Onboarding.jsx";
-import StudyPlan from "./pages/StudyPlan.jsx";
-import DailyPlan from "./pages/DailyPlan.jsx";
-import Analytics from "./pages/Analytics.jsx";
-import Settings from "./pages/Settings.jsx";
-import { SignupPage, LoginPage } from "./pages/Account.jsx";
+const Home = lazy(() => import("./pages/Home.jsx"));
+const QuestionBank = lazy(() => import("./pages/QuestionBank.jsx"));
+const PracticePage = lazy(() => import("./pages/Practice.jsx"));
+const Mistakes = lazy(() => import("./pages/Mistakes.jsx"));
+const Vocabulary = lazy(() => import("./pages/Vocabulary.jsx"));
+const Patterns = lazy(() => import("./pages/Patterns.jsx"));
+const Saved = lazy(() => import("./pages/Saved.jsx"));
+const Achievements = lazy(() => import("./pages/Achievements.jsx"));
+const Exams = lazy(() => import("./pages/Exams.jsx"));
+const ExamRunnerPage = lazy(() => import("./pages/ExamRunner.jsx"));
+const Leaderboard = lazy(() => import("./pages/Leaderboard.jsx"));
+const Diagnostic = lazy(() => import("./pages/Diagnostic.jsx"));
+const Onboarding = lazy(() => import("./pages/Onboarding.jsx"));
+const StudyPlan = lazy(() => import("./pages/StudyPlan.jsx"));
+const DailyPlan = lazy(() => import("./pages/DailyPlan.jsx"));
+const Analytics = lazy(() => import("./pages/Analytics.jsx"));
+const Settings = lazy(() => import("./pages/Settings.jsx"));
+const SignupPage = lazy(() => import("./pages/Account.jsx").then((m) => ({ default: m.SignupPage })));
+const LoginPage = lazy(() => import("./pages/Account.jsx").then((m) => ({ default: m.LoginPage })));
+
 
 function NotFound() {
   return (
@@ -55,7 +57,8 @@ export default function App() {
   }, [location.pathname, location.search]);
 
   const routes = (
-    <Routes>
+    <Suspense fallback={<div className="page" style={{ padding: 40, textAlign: "center" }}>Loading…</div>}>
+      <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/diagnostic" element={<Diagnostic />} />
@@ -76,7 +79,8 @@ export default function App() {
       <Route path="/exam/:examId" element={<ExamRunnerPage />} />
       <Route path="/leaderboard" element={<Leaderboard />} />
       <Route path="*" element={<NotFound />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 
   if (focusMode) {
